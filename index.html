@@ -45,6 +45,7 @@
     --muted:#a6a6bc;
     --line:rgba(255,255,255,.09);
     --line-2:rgba(255,255,255,.18);
+    --line-ctl:rgba(255,255,255,.38); /* outlines that identify a control: 3:1 or better */
     --mint:#10daa4;
     --azure:#3ea8ff;
     --violet:#9b6bff;
@@ -58,7 +59,11 @@
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:rgba(16,218,164,.18)}
+  a,button,input,select,textarea,label{touch-action:manipulation}
+  h1,h3{text-wrap:balance}
+  .skip{position:fixed;left:1rem;top:-5rem;z-index:100;padding:.75rem 1.25rem;border-radius:999px;background:#fff;color:#07070c;font-weight:700;text-decoration:none}
+  .skip:focus{top:1rem}
   body:has(dialog[open]){overflow:hidden}
   img{max-width:100%;display:block}
   a{color:inherit}
@@ -79,8 +84,8 @@
   .btn:disabled{opacity:.4;cursor:not-allowed}
   .btn-grad{background:var(--grad);background-size:160% 100%;background-position:0 0;color:#07070c}
   .btn-grad:hover:not(:disabled){background-position:100% 0}
-  .btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
-  .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3)}
+  .btn-ghost{border-color:var(--line-ctl);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.6)}
   .btn-dark{background:#07070c;color:#fff}
   .btn-dark:hover{background:#1b1b28}
   .btn svg{width:18px;height:18px;flex:none}
@@ -103,7 +108,7 @@
   .links .btn{color:#07070c}
   .links .only-mobile{display:none}
   .nav-right{display:flex;align-items:center;gap:.75rem}
-  .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer;place-items:center}
+  .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-ctl);background:transparent;color:var(--ink);cursor:pointer;place-items:center}
   .menu-btn svg{width:22px;height:22px}
 
   /* Hero */
@@ -137,12 +142,12 @@
 
   /* Events */
   .events{border-top:1px solid var(--line)}
-  .event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;align-items:center;gap:1rem 2rem;width:100%;padding:1.5rem .25rem;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .25s,padding .25s}
-  .event:hover{background:linear-gradient(90deg,rgba(16,218,164,.08),rgba(155,107,255,.1));padding-inline:1.25rem}
-  .event h3{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.85rem);line-height:1.1;letter-spacing:-.02em}
-  .event p{color:var(--muted)}
-  .event .go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);transition:background .25s,border-color .25s,color .25s}
-  .event:hover .go{background:var(--grad);border-color:transparent;color:#07070c}
+  .event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;align-items:center;gap:1rem 2rem;width:100%;padding:1.5rem .25rem;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .25s}
+  .event:hover{background:linear-gradient(90deg,rgba(16,218,164,.08),rgba(155,107,255,.1))}
+  .event .ev-title{display:block;text-wrap:balance;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.85rem);line-height:1.1;letter-spacing:-.02em}
+  .event .ev-desc{display:block;color:var(--muted)}
+  .event .go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);transition:background .25s,border-color .25s,color .25s,transform .25s}
+  .event:hover .go,.event:focus-visible .go{background:var(--grad);border-color:transparent;color:#07070c;transform:translateY(3px)}
   .event .go svg{width:20px;height:20px}
 
   /* Gallery: layout adapts to however many photos are present */
@@ -154,7 +159,7 @@
   .gallery[data-count="4"] .tile:not(:first-child){grid-column:span 2;aspect-ratio:1}
   .tile img{transition:transform .6s;object-position:50% 40%}
   .tile:hover img{transform:scale(1.03)}
-  dialog.lightbox{padding:0;border:0;background:transparent;max-width:min(94vw,1200px);max-height:92vh;overflow:visible}
+  dialog.lightbox{overscroll-behavior:contain;padding:0;border:0;background:transparent;max-width:min(94vw,1200px);max-height:92vh;overflow:visible}
   dialog.lightbox::backdrop{background:rgba(7,7,12,.92)}
   .lightbox img{max-width:100%;max-height:88vh;border-radius:18px}
   .lightbox .x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#07070c;font-size:1.5rem;line-height:1;cursor:pointer;font-weight:700}
@@ -203,14 +208,14 @@
   .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.15rem}
   .field{display:grid;gap:.45rem;align-content:start}
   .field label,.field .lab{font-weight:600;font-size:.95rem}
-  .field input,.field select,.field textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--line-2);border-radius:14px;font:inherit;font-size:1rem;color:var(--ink);background-color:rgba(255,255,255,.03);transition:border-color .15s,background .15s,box-shadow .15s}
-  .field input::placeholder,.field textarea::placeholder{color:#7b7b92}
+  .field input,.field select,.field textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--line-ctl);border-radius:14px;font:inherit;font-size:1rem;color:var(--ink);background-color:rgba(255,255,255,.03);transition:border-color .15s,background .15s,box-shadow .15s}
+  .field input::placeholder,.field textarea::placeholder{color:#8a8aa0}
   .field select option{background:var(--bg-2);color:var(--ink)}
-  .field input:hover,.field select:hover,.field textarea:hover,.pick:hover{border-color:rgba(255,255,255,.32)}
+  .field input:hover,.field select:hover,.field textarea:hover,.pick:hover{border-color:rgba(255,255,255,.6)}
   .field input:focus,.field select:focus,.field textarea:focus,.pick:focus-visible{outline:none;border-color:var(--mint);background-color:rgba(255,255,255,.05);box-shadow:0 0 0 3px rgba(16,218,164,.22)}
   .field textarea{min-height:120px;resize:vertical}
   .field select{min-height:50px;-webkit-appearance:none;appearance:none;padding-right:2.75rem;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a6a6bc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:20px}
-  .pick{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:50px;padding:.8rem 1rem;border:1px solid var(--line-2);border-radius:14px;background:rgba(255,255,255,.03);font:inherit;font-size:1rem;text-align:left;color:#7b7b92;cursor:pointer;transition:border-color .15s,background .15s}
+  .pick{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:50px;padding:.8rem 1rem;border:1px solid var(--line-ctl);border-radius:14px;background:rgba(255,255,255,.03);font:inherit;font-size:1rem;text-align:left;color:#8a8aa0;cursor:pointer;transition:border-color .15s,background .15s}
   .pick svg{width:20px;height:20px;flex:none;color:var(--muted)}
   .field.has-value .pick{color:var(--ink)}
   .field.invalid input,.field.invalid select,.field.invalid textarea,.field.invalid .pick{border-color:var(--danger)}
@@ -228,14 +233,14 @@
   .form .fine.error{color:var(--danger);font-weight:600}
 
   /* Date and time sheets */
-  dialog.sheet{width:min(390px,calc(100vw - 2rem));padding:0;border:1px solid var(--line-2);border-radius:26px;background:var(--bg-2);color:var(--ink);overflow:auto;max-height:92vh}
+  dialog.sheet{overscroll-behavior:contain;width:min(390px,calc(100vw - 2rem));padding:0;border:1px solid var(--line-2);border-radius:26px;background:var(--bg-2);color:var(--ink);overflow:auto;max-height:92vh}
   dialog.sheet::backdrop{background:rgba(7,7,12,.7);backdrop-filter:blur(4px)}
   .sheet-in{padding:1.35rem}
   .sheet-foot{display:flex;gap:.75rem;margin-top:1.25rem}
   .sheet-foot .btn{flex:1}
   .sheet h3{font-family:var(--display);font-weight:600;font-size:1.35rem;line-height:1.1;letter-spacing:-.02em}
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
-  .cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+  .cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-ctl);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
   .cal-nav svg{width:20px;height:20px}
   .cal-nav:disabled{opacity:.3;cursor:default}
   .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -252,8 +257,8 @@
   .t-hours{grid-template-columns:repeat(6,minmax(0,1fr))}
   .t-mins{grid-template-columns:repeat(4,minmax(0,1fr))}
   .t-ampm{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .chip{min-height:46px;border:1px solid var(--line-2);border-radius:14px;background:transparent;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
-  .chip:hover{border-color:rgba(255,255,255,.35)}
+  .chip{min-height:46px;border:1px solid var(--line-ctl);border-radius:14px;background:transparent;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+  .chip:hover{border-color:rgba(255,255,255,.6)}
   .chip[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#07070c}
 
   /* Footer */
@@ -285,7 +290,7 @@
   @media (max-width:640px){
     .nav-cta{display:none}
     .event{grid-template-columns:minmax(0,1fr) auto}
-    .event p{grid-column:1;grid-row:2}
+    .event .ev-desc{grid-column:1;grid-row:2}
     .event .go{grid-column:2;grid-row:1 / span 2}
     .row{grid-template-columns:minmax(0,1fr)}
     .listen-card{grid-template-columns:minmax(0,1fr)}
@@ -307,18 +312,20 @@
 
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <!-- ============ HERO ============ -->
-<header class="hero" id="top">
+<header class="site-head">
   <nav class="nav" id="nav" aria-label="Main">
     <div class="wrap nav-in">
       <a class="brand" href="#top" aria-label="Oliver Newton, back to top">
-        <img src="images/logo.png" alt="" onerror="this.remove()">
-        <span>OLIVER NEWTON</span>
+        <img src="images/logo.png" alt="" width="425" height="409" onerror="this.remove()">
+        <span translate="no">OLIVER NEWTON</span>
       </a>
       <ul class="links" id="links">
         <li><a href="#about">About</a></li>
@@ -336,7 +343,10 @@
       </div>
     </div>
   </nav>
+</header>
 
+<main id="main">
+<div class="hero" id="top">
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <a class="rating" href="#reviews" aria-label="Rated 5 stars on Google. See reviews.">
@@ -353,7 +363,7 @@
 
     <div class="hero-visual">
       <figure class="hero-photo slot">
-        <img src="images/hero.jpg" alt="Oliver Newton at the decks in headphones, looking out over the dance floor" onerror="this.remove()">
+        <img src="images/hero.jpg" alt="Oliver Newton at the decks in headphones, looking out over the dance floor" width="1000" height="1333" fetchpriority="high" onerror="this.remove()">
       </figure>
     </div>
   </div>
@@ -362,15 +372,13 @@
     <span class="deck-hint">Move across the waveform to scrub it</span>
     <canvas id="wave" aria-hidden="true"></canvas>
   </div>
-</header>
-
-<main>
+</div>
 
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="wrap about-grid">
     <figure class="about-photo slot">
-      <img src="images/about.jpg" alt="Oliver Newton concentrating on the decks under purple stage lights" loading="lazy" onerror="this.remove()">
+      <img src="images/about.jpg" width="1400" height="933" alt="Oliver Newton concentrating on the decks under purple stage lights" loading="lazy" onerror="this.remove()">
     </figure>
     <div class="about-copy">
       <h2>Music-first, every event.</h2>
@@ -385,35 +393,35 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Book for any occasion</h2>
-      <p class="lede">Pick the event you're planning and the enquiry form fills in for you.</p>
+      <p class="lede">Pick the event you’re planning and the enquiry form fills in for you.</p>
     </div>
-    <div class="events" role="list">
-      <button class="event" type="button" role="listitem" data-event="Birthday party">
-        <h3>Birthday parties</h3>
-        <p>Keep the birthday crowd moving from first song to last dance.</p>
-        <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="School disco">
-        <h3>School discos</h3>
-        <p>Chart hits and crowd favourites for the whole hall.</p>
-        <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="Local youth event">
-        <h3>Local youth events</h3>
-        <p>Sets that suit clubs, groups and youth nights.</p>
-        <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="Community celebration">
-        <h3>Community celebrations</h3>
-        <p>Music for fundraisers, fetes and neighbourhood get-togethers.</p>
-        <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="Special occasion">
-        <h3>Special occasions</h3>
-        <p>Tell Oliver what you're planning and he'll shape the set around it.</p>
-        <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
-      </button>
-    </div>
+    <ul class="events">
+      <li><button class="event" type="button" data-event="Birthday party">
+          <span class="ev-title">Birthday parties</span>
+          <span class="ev-desc">Keep the birthday crowd moving from first song to last dance.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="School disco">
+          <span class="ev-title">School discos</span>
+          <span class="ev-desc">Chart hits and crowd favourites for the whole hall.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="Local youth event">
+          <span class="ev-title">Local youth events</span>
+          <span class="ev-desc">Sets that suit clubs, groups and youth nights.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="Community celebration">
+          <span class="ev-title">Community celebrations</span>
+          <span class="ev-desc">Music for fundraisers, fetes and neighbourhood get-togethers.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="Special occasion">
+          <span class="ev-title">Special occasions</span>
+          <span class="ev-desc">Tell Oliver what you’re planning and he’ll shape the set around it.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+    </ul>
   </div>
 </section>
 
@@ -426,10 +434,10 @@
     </div>
     <div class="gallery" id="galleryGrid">
       <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton DJing on stage with his hand raised">
-        <img src="images/gig-1.jpg" alt="Oliver Newton DJing on stage with his hand raised, lit in purple and pink">
+        <img src="images/gig-1.jpg" width="1800" height="1200" alt="Oliver Newton DJing on stage with his hand raised, lit in purple and pink">
       </button>
       <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton mixing in the studio">
-        <img src="images/studio-room.jpg" alt="Oliver Newton mixing in the studio, with monitors, a keyboard and a neon studio sign behind him" loading="lazy" style="object-position:50% 35%">
+        <img src="images/studio-room.jpg" width="1200" height="1200" alt="Oliver Newton mixing in the studio, with monitors, a keyboard and a neon studio sign behind him" loading="lazy" style="object-position:50% 35%">
       </button>
       <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton on the decks, purple lighting">
         <img src="images/gig-2.jpg" alt="Oliver Newton on the decks, purple lighting">
@@ -453,10 +461,10 @@
         <p>&ldquo;At 14, they&rsquo;re already some of the best DJs in Wigan and beyond.&rdquo;</p>
       </blockquote>
       <figcaption>
-        <b>Matthew Pye</b>, youth worker and music studio engineer, who has supported Oliver and fellow young DJ Leo B, speaking to Wigan Today
+        <b>Matthew Pye</b>, youth worker and music studio engineer, who has supported Oliver and fellow young DJ Leo&nbsp;B, speaking to Wigan Today
       </figcaption>
     </figure>
-    <p class="press-note">Wigan Today's feature looks at how two 14-year-old DJs are helping bring music back to Wigan's young people.</p>
+    <p class="press-note">Wigan Today’s feature looks at how two 14-year-old DJs are helping bring music back to Wigan’s young people.</p>
     <a class="press-link" href="https://www.wigantoday.net/your-world/young-wigan-djs-revive-music-culture-8827076" target="_blank" rel="noopener">Read the article on Wigan Today</a>
 
     <article class="rating-card">
@@ -495,10 +503,10 @@
 <section class="section" id="book">
   <div class="wrap book-grid">
     <div class="book-copy">
-      <h2>Let's make it unforgettable.</h2>
+      <h2>Let’s make it unforgettable.</h2>
       <p class="lede">Get in touch to check availability and lock in Oliver for your next event.</p>
       <ol class="steps">
-        <li><div><b>Send your details</b><span>The occasion, the date, the time and where it's happening.</span></div></li>
+        <li><div><b>Send your details</b><span>The occasion, the date, the time and where it’s happening.</span></div></li>
         <li><div><b>Check availability</b><span>The form opens WhatsApp, with your details filled in. Then, Oliver replies to confirm the date is free.</span></div></li>
         <li><div><b>Lock in Oliver</b><span>Once you've confirmed, the date is booked.</span></div></li>
       </ol>
@@ -506,7 +514,7 @@
 
     <form class="form" id="enquiry" novalidate>
       <h3>Check a date!</h3>
-      <p class="fine">I'd love to DJ for you, let me know the details.</p>
+      <p class="fine">I’d love to DJ for you. Let me know the details.</p>
       <p class="fine">All fields are required.</p>
 
       <div class="field" id="fld-name">
@@ -531,7 +539,7 @@
 
       <div class="field" id="fld-eventOther" hidden>
         <label for="f-event-other">What kind of event?</label>
-        <input id="f-event-other" name="eventOther" type="text" placeholder="For example, a christening or club presentation">
+        <input id="f-event-other" name="eventOther" type="text" placeholder="For example, a christening or club presentation…">
         <p class="err" id="e-eventOther" hidden></p>
       </div>
 
@@ -571,7 +579,7 @@
         <div class="ac">
           <input id="f-address" name="address" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addrList"
-                 placeholder="Start typing a street, postcode or venue" required>
+                 placeholder="Start typing a street, postcode or venue…" required>
           <ul class="ac-list" id="addrList" role="listbox" aria-label="Address suggestions" hidden></ul>
         </div>
         <p class="err" id="e-address" hidden></p>
@@ -579,7 +587,7 @@
 
       <div class="field" id="fld-notes">
         <label for="f-notes">Tell Oliver about the event</label>
-        <textarea id="f-notes" name="notes" placeholder="Age group, music you love, anything Oliver should know" required></textarea>
+        <textarea id="f-notes" name="notes" placeholder="Age group, music you love, anything Oliver should know…" required></textarea>
         <p class="err" id="e-notes" hidden></p>
       </div>
 
@@ -600,8 +608,8 @@
       </div>
 
       <div class="field" id="fld-heardOther" hidden>
-        <label for="f-heard-other">Where did you hear about me?</label>
-        <input id="f-heard-other" name="heardOther" type="text" placeholder="For example, a flyer or a local newspaper">
+        <label for="f-heard-other">Where was that?</label>
+        <input id="f-heard-other" name="heardOther" type="text" placeholder="For example, a flyer or a local newspaper…">
         <p class="err" id="e-heardOther" hidden></p>
       </div>
 
@@ -676,7 +684,7 @@
     </div>
     <div class="foot-bottom">
       <a class="brand" href="#top" aria-label="Oliver Newton, back to top">
-        <img src="images/logo.png" alt="Oliver Newton logo" onerror="this.remove()">
+        <img src="images/logo.png" alt="Oliver Newton logo" width="425" height="409" onerror="this.remove()">
       </a>
       <span>&copy; 2026 Oliver Newton, Wigan, UK</span>
     </div>
@@ -708,13 +716,14 @@
     }
   });
 
-  /* Hero waveform: plays on its own, scrub by moving across it */
+  /* Hero waveform: loads in once (about 1.5s, under the 5s limit for moving content), then holds still.
+     Scrub by moving across it. */
   (function () {
     var c = $('wave');
     if (!c || !c.getContext) return;
     var ctx = c.getContext('2d');
-    var W = 0, H = 0, bars = [], pos = 0.36, scrub = false, last = 0, run = false, grad = null;
-    /* On first view the track "loads" like on a CDJ: bars rise left to right, then the playhead starts */
+    var W = 0, H = 0, bars = [], pos = 0.36, grad = null;
+    /* On first view the track "loads" like on a CDJ: bars rise left to right, then the playhead appears */
     var intro = (reduce || !('IntersectionObserver' in window)) ? 1 : 0, introStart = 0;
 
     function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -734,20 +743,18 @@
         var beat = (i % 8 === 0) ? 0.35 : (i % 4 === 0 ? 0.2 : 0);
         bars.push(Math.min(1, (0.15 + rnd(i) * 0.5) * env * 1.25 + beat * rnd(i + 9)));
       }
-      draw(0);
+      draw();
     }
 
-    function draw(t) {
+    function draw() {
       ctx.clearRect(0, 0, W, H);
-      var n = bars.length, bw = W / n, mid = H / 2 + 6, s = t / 1000;
+      var n = bars.length, bw = W / n, mid = H / 2 + 6;
       for (var i = 0; i < n; i++) {
-        var played = i / n < pos;
         var e = Math.min(1, Math.max(0, (intro - i / n * 0.6) / 0.4));
         e = 1 - Math.pow(1 - e, 3);
         if (!e) continue;
-        var k = (played && !reduce) ? 1 + 0.1 * Math.sin(s * 7 - i * 0.4) : 1;
-        var h = Math.max(3, bars[i] * H * 0.7 * k) * e;
-        ctx.fillStyle = played ? grad : 'rgba(255,255,255,.13)';
+        var h = Math.max(3, bars[i] * H * 0.7) * e;
+        ctx.fillStyle = i / n < pos ? grad : 'rgba(255,255,255,.13)';
         ctx.fillRect(i * bw + 1, mid - h / 2, Math.max(2, bw - 3), h);
       }
       if (intro < 1) return;
@@ -756,22 +763,17 @@
     }
 
     function frame(t) {
-      if (!run) return;
-      if (intro < 1) {
-        if (!introStart) introStart = t;
-        intro = Math.min(1, (t - introStart) / 1500);
-      } else if (!scrub) { pos += (t - last) / 1000 * 0.018; if (pos >= 1) pos = 0; }
-      last = t; draw(t);
-      requestAnimationFrame(frame);
+      if (!introStart) introStart = t;
+      intro = Math.min(1, (t - introStart) / 1500);
+      draw();
+      if (intro < 1) requestAnimationFrame(frame);
     }
 
     c.addEventListener('pointermove', function (e) {
       var r = c.getBoundingClientRect();
       pos = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      scrub = true;
-      if (reduce) draw(0);
+      if (intro >= 1) draw();
     });
-    c.addEventListener('pointerleave', function () { scrub = false; });
 
     var raf;
     window.addEventListener('resize', function () {
@@ -779,12 +781,13 @@
     });
 
     build();
-    if (!reduce && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        var on = entries[0].isIntersecting;
-        if (on && !run) { run = true; last = performance.now(); requestAnimationFrame(frame); }
-        if (!on) run = false;
-      }).observe(c);
+    if (intro < 1) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        requestAnimationFrame(frame);
+      });
+      io.observe(c);
     }
   })();
 
