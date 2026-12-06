@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oliver Newton | Young DJ in Wigan</title>
 <meta name="description" content="Oliver Newton is a young DJ from Wigan playing birthday parties, school discos, youth events and community celebrations across the borough.">
-<meta name="theme-color" content="#0A1A1F">
+<meta name="theme-color" content="#07070c">
 <link rel="icon" href="https://olivernewton.uk/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -30,429 +30,316 @@
 </script>
 
 <style>
+  /* VOICE  occasion: a young DJ's booking site, calm and confident rather than loud
+     IDEA   the DJ booth at night: one stage-light wash, mint (Oliver's logo) into violet (the lights in his photos)
+     PICTURE the hero photo lit by that wash, with the scrubbable waveform running full width beneath it
+     COLOUR near-black ground, white ink, gradient mint #10daa4 to azure #3ea8ff to violet #9b6bff, used sparingly
+     TYPE   Unbounded for headings, Manrope for text
+     LAYOUT laptop: title and copy left, photo right, waveform across the bottom; phone: title, photo, buttons */
   :root{
-    --ink:#0A1A1F;
-    --ink-2:#102830;
-    --paper:#F2F6F5;
-    --card:#FFFFFF;
+    color-scheme:dark;
+    --bg:#07070c;
+    --bg-2:#141417;
+    --bg-3:#1c1c22;
+    --ink:#f5f5fa;
+    --muted:#a6a6bc;
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.18);
+    --line-ctl:rgba(255,255,255,.38); /* outlines that identify a control: 3:1 or better */
     --mint:#10daa4;
-    --mint-hover:#3fe6b8;
-    --mint-deep:#067a59;
-    --mint-tint:#D9F6EC;
-    --slate:#54696F;
-    --line:#D2DEDB;
-    --danger:#B3261E;
-    --on-ink:#E9F3F1;
-    --on-ink-muted:#94ABB1;
-    --gutter:clamp(1.25rem,4vw,2.5rem);
-    --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
-    --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --azure:#3ea8ff;
+    --violet:#9b6bff;
+    --grad:linear-gradient(110deg,#10daa4 0%,#3ea8ff 52%,#9b6bff 100%);
+    --danger:#ff7a7a;
+    --gutter:clamp(1rem,4vw,2.5rem);
+    --display:'Unbounded','Arial Black',system-ui,sans-serif;
+    --body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   }
 
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--body);font-size:1.0625rem;line-height:1.6;font-weight:400;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:rgba(16,218,164,.18)}
+  a,button,input,select,textarea,label{touch-action:manipulation}
+  h1,h3{text-wrap:balance}
+  .skip{position:fixed;left:1rem;top:-5rem;z-index:100;padding:.75rem 1.25rem;border-radius:999px;background:#fff;color:#07070c;font-weight:700;text-decoration:none}
+  .skip:focus{top:1rem}
   body:has(dialog[open]){overflow:hidden}
   img{max-width:100%;display:block}
   a{color:inherit}
   h1,h2,h3,h4,p,ul,ol,figure{margin:0}
   ul,ol{padding:0;list-style:none}
-  :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
 
   .wrap{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto}
-  .section{padding-block:clamp(4rem,9vw,8rem)}
-  .section-head{max-width:40rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
-  h2{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(2.7rem,6.4vw,4.75rem);line-height:.94;letter-spacing:-.005em;
-  }
-  .lede{color:var(--slate);font-size:1.15rem;max-width:34rem}
+  .section{position:relative;padding-block:clamp(3rem,6.5vw,5.25rem)}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .section-head{max-width:40rem;margin-bottom:clamp(2rem,4vw,3.25rem)}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+  .lede{color:var(--muted);font-size:1.125rem;max-width:34rem;margin-top:1rem}
 
   /* Buttons */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
-    padding:.85rem 1.5rem;border-radius:999px;border:2px solid transparent;
-    font-family:var(--body);font-size:1rem;font-weight:600;line-height:1.2;
-    text-decoration:none;cursor:pointer;
-    transition:background .18s,color .18s,border-color .18s,transform .18s;
-  }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;border:1px solid transparent;font-family:var(--body);font-size:1rem;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-position .5s,background-color .2s,border-color .2s,color .2s,transform .2s}
   .btn:active{transform:translateY(1px)}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .btn-mint{background:var(--mint);color:var(--ink)}
-  .btn-mint:hover:not(:disabled){background:var(--mint-hover)}
-  .btn-ghost{border-color:rgba(233,243,241,.32);color:var(--on-ink)}
-  .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
-  .btn-dark{background:var(--ink);color:var(--on-ink)}
-  .btn-dark:hover{background:var(--ink-2)}
-  .btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
-  .btn-line:hover{background:var(--ink);color:var(--on-ink)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn-grad{background:var(--grad);background-size:160% 100%;background-position:0 0;color:#07070c}
+  .btn-grad:hover:not(:disabled){background-position:100% 0}
+  .btn-ghost{border-color:var(--line-ctl);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.6)}
+  .btn-dark{background:#07070c;color:#fff}
+  .btn-dark:hover{background:#1b1b28}
   .btn svg{width:18px;height:18px;flex:none}
 
-  /* Image slots: placeholder shows until a real image loads on top of it */
-  .slot{
-    position:relative;overflow:hidden;
-    background:repeating-linear-gradient(135deg,var(--mint-tint) 0 14px,#C9F0E2 14px 28px);
-  }
+  /* Image slots: placeholder shows until the real photo loads on top */
+  .slot{position:relative;overflow:hidden;background:var(--bg-2)}
   .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .slot-label{
-    position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.5rem;
-    padding:1rem;text-align:center;font-size:.9rem;color:#0B5B45;
-  }
-  .slot-label svg{width:30px;height:30px}
 
   /* Navigation */
-  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s}
-  .nav.solid{background:rgba(10,26,31,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
-  .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--on-ink)}
-  .brand img{height:44px;width:auto}
-  .brand span{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:.06em;line-height:1}
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+  .nav.solid,.nav.open{background:rgba(7,7,12,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
+  .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
+  .brand img{height:46px;width:auto}
+  .foot .brand img{height:84px}
+  .brand span{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.04em}
   .links{display:flex;align-items:center;gap:2rem}
-  .links a{text-decoration:none;color:var(--on-ink);font-weight:500}
-  .links a:hover{color:var(--mint)}
-  .links .btn{color:var(--ink)}
-  .links .btn:hover{color:var(--ink)}
+  .links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.98rem;transition:color .2s}
+  .links a:hover{color:var(--ink)}
+  .links .btn{color:#07070c}
   .links .only-mobile{display:none}
   .nav-right{display:flex;align-items:center;gap:.75rem}
-  .menu-btn{
-    display:none;width:46px;height:46px;border-radius:50%;
-    border:2px solid rgba(233,243,241,.32);background:transparent;color:var(--on-ink);cursor:pointer;
-    place-items:center;
-  }
+  .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-ctl);background:transparent;color:var(--ink);cursor:pointer;place-items:center}
   .menu-btn svg{width:22px;height:22px}
 
-  /* Hero (full width, no frame) */
-  .hero{
-    position:relative;overflow:hidden;
-    background-color:var(--ink);
-    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px);
-    color:var(--on-ink);padding-top:7rem;
-  }
-  /* Logo watermark. Change --logo-opacity on .hero to make it stronger or softer. */
-  .hero::before{
-    content:"";position:absolute;inset:5.5rem 0 132px 0;pointer-events:none;
-    background:url("https://olivernewton.uk/favicon.ico") no-repeat 5% 50% / contain;
-    opacity:var(--logo-opacity,.12);
-  }
-  .hero-inner{
-    position:relative;z-index:1;
-    display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(1.5rem,5vw,4.5rem);
-    align-items:end;padding-bottom:clamp(2rem,4vw,3rem);
-  }
-  .where{
-    display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem .4rem .7rem;
-    border:1px solid rgba(233,243,241,.22);border-radius:999px;font-size:.95rem;color:var(--on-ink-muted);
-  }
-  .where svg{width:16px;height:16px;color:var(--mint)}
-  .hero h1{
-    font-family:var(--display);font-weight:900;text-transform:uppercase;
-    font-size:clamp(5rem,15vw,11.5rem);line-height:.82;letter-spacing:-.01em;
-    margin:1.25rem 0 1.5rem;color:#fff;
-  }
-  .hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:34rem;color:var(--on-ink)}
-  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 2rem}
-  .tags li{
-    padding:.3rem .85rem;border-radius:999px;background:rgba(16,218,164,.12);
-    color:var(--mint);font-size:.92rem;font-weight:500;
-  }
-  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
-
-  .hero-photo{
-    aspect-ratio:4/5;max-height:540px;width:100%;justify-self:end;border-radius:22px;
-    background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,rgba(255,255,255,.02) 14px 28px);
-  }
-  .hero-photo .slot-label{color:var(--on-ink-muted)}
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding-top:clamp(6.5rem,12vw,8.5rem);background:
+    radial-gradient(55% 60% at 8% 0%,rgba(16,218,164,.22),transparent 70%),
+    radial-gradient(45% 55% at 92% 18%,rgba(155,107,255,.32),transparent 70%),
+    radial-gradient(50% 45% at 55% 100%,rgba(62,168,255,.16),transparent 70%),
+    var(--bg)}
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-bottom:clamp(2.5rem,5vw,4rem)}
+  .rating{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--mint)}
+  .rating:hover{text-decoration-line:underline}
+  .stars{display:inline-flex;gap:2px;color:var(--mint)}
+  .stars svg{width:15px;height:15px;fill:currentColor}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.75rem,7vw,5.75rem);line-height:1;letter-spacing:-.035em;margin:1.25rem 0 1.5rem}
+  .hero .lead{font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:31rem;color:#d6d6e4}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:2.25rem}
+  .hero-visual{position:relative;width:100%;justify-self:end}
+  .hero-photo{z-index:1;aspect-ratio:4/5;max-height:580px;width:100%;border-radius:28px;box-shadow:0 40px 90px -30px rgba(155,107,255,.55),0 0 0 1px rgba(255,255,255,.08)}
   .hero-photo img{object-position:50% 40%}
-  .hero-photo figcaption{
-    position:absolute;left:1rem;bottom:1rem;z-index:2;
-    padding:.45rem .9rem;border-radius:999px;background:var(--mint);color:var(--ink);
-    font-weight:600;font-size:.95rem;
-  }
-
-  .deck{position:relative;z-index:1;height:132px;border-top:1px solid rgba(255,255,255,.1)}
+  .deck{position:relative;z-index:1;height:120px;border-top:1px solid var(--line)}
   .deck canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
-  .deck-hint{
-    position:absolute;left:var(--gutter);top:.6rem;font-size:.82rem;color:var(--on-ink-muted);pointer-events:none;
-  }
-
-  /* Stats */
-  .stats{border-bottom:1px solid var(--line)}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-  .stat{padding:clamp(1.5rem,3vw,2.25rem) clamp(1rem,2vw,2rem);border-left:1px solid var(--line)}
-  .stat:first-child{border-left:0;padding-left:0}
-  .stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5vw,4rem);line-height:1}
-  .stat span{color:var(--slate);font-size:.98rem}
+  .deck-hint{position:absolute;left:var(--gutter);top:.6rem;font-size:.8rem;color:var(--muted);pointer-events:none}
 
   /* About */
-  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5.5rem);align-items:center}
-  .about-photo{aspect-ratio:4/5;border-radius:20px}
-  .about-photo img{object-position:30% 40%}
-  .about-copy h2{margin-bottom:1.5rem}
-  .about-copy p{color:var(--slate);max-width:34rem}
-  .about-copy p + p{margin-top:1rem}
-  .areas-title{margin:2rem 0 .75rem;font-weight:700;font-size:1rem}
-  .areas{display:flex;flex-wrap:wrap;gap:.5rem}
-  .areas li{padding:.35rem .9rem;border:1.5px solid var(--ink);border-radius:999px;font-size:.95rem;font-weight:500}
-  .areas li.more{border-style:dashed;border-color:var(--slate);color:var(--slate)}
+  .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.5rem clamp(2rem,6vw,5.5rem);align-items:start}
+  .about-copy p{color:var(--muted);max-width:34rem;margin-top:1rem}
+  .about-copy p:first-child{margin-top:.35rem;color:#d6d6e4;font-size:clamp(1.1rem,1.6vw,1.25rem)}
+  .about-copy .areas{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
 
   /* Events */
-  .events-wrap{background:var(--card);border-block:1px solid var(--line)}
   .events{border-top:1px solid var(--line)}
-  .event{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;align-items:center;gap:1rem 2rem;
-    width:100%;padding:1.35rem .25rem;background:none;border:0;border-bottom:1px solid var(--line);
-    font:inherit;color:inherit;text-align:left;cursor:pointer;
-    transition:background .2s,padding .2s;
-  }
-  .event:hover{background:var(--mint-tint);padding-inline:1.25rem}
-  .event h3{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1}
-  .event p{color:var(--slate)}
-  .event .go{
-    display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
-    border:2px solid var(--ink);transition:background .2s,border-color .2s;
-  }
-  .event:hover .go{background:var(--mint);border-color:var(--mint)}
+  .event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;align-items:center;gap:1rem 2rem;width:100%;padding:1.5rem .25rem;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .25s}
+  .event:hover{background:linear-gradient(90deg,rgba(16,218,164,.08),rgba(155,107,255,.1))}
+  .event .ev-title{display:block;text-wrap:balance;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.85rem);line-height:1.1;letter-spacing:-.02em}
+  .event .ev-desc{display:block;color:var(--muted)}
+  .event .go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);transition:background .25s,border-color .25s,color .25s,transform .25s}
+  .event:hover .go,.event:focus-visible .go{background:var(--grad);border-color:transparent;color:#07070c;transform:translateY(3px)}
   .event .go svg{width:20px;height:20px}
 
   /* Gallery: layout adapts to however many photos are present */
-  .gallery{
-    display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(160px,20vw,250px);gap:.75rem;
-  }
-  .tile{padding:0;border:0;border-radius:16px;cursor:zoom-in;font:inherit;grid-column:span 6}
-  .tile img{transition:transform .5s;object-position:50% 40%}
+  /* First photo runs wide; the rest sit in pairs, or in threes when there are three of them */
+  .gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.75rem}
+  .tile{padding:0;border:0;border-radius:22px;cursor:zoom-in;font:inherit;grid-column:span 3;aspect-ratio:4/3}
+  .tile:first-child{grid-column:1 / -1;aspect-ratio:21/9}
+  .gallery[data-count="2"] .tile{grid-column:span 3;aspect-ratio:4/3}
+  .gallery[data-count="4"] .tile:not(:first-child){grid-column:span 2;aspect-ratio:1}
+  .tile img{transition:transform .6s;object-position:50% 40%}
   .tile:hover img{transform:scale(1.03)}
-  .gallery[data-count="1"]{grid-auto-rows:clamp(240px,36vw,480px)}
-  .gallery[data-count="1"] .tile{grid-column:1 / -1}
-  .gallery[data-count="2"]{grid-auto-rows:clamp(220px,30vw,420px)}
-  .gallery[data-count="3"] .tile:nth-child(1),
-  .gallery[data-count="4"] .tile:nth-child(1){grid-column:1 / span 7;grid-row:1 / span 2}
-  .gallery[data-count="3"] .tile:nth-child(2),
-  .gallery[data-count="3"] .tile:nth-child(3),
-  .gallery[data-count="4"] .tile:nth-child(2),
-  .gallery[data-count="4"] .tile:nth-child(3){grid-column:8 / span 5}
-  .gallery[data-count="4"] .tile:nth-child(4){grid-column:1 / -1}
+  dialog.lightbox{overscroll-behavior:contain;padding:0;border:0;background:transparent;max-width:min(94vw,1200px);max-height:92vh;overflow:visible}
+  dialog.lightbox::backdrop{background:rgba(7,7,12,.92)}
+  .lightbox img{max-width:100%;max-height:88vh;border-radius:18px}
+  .lightbox .x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#07070c;font-size:1.5rem;line-height:1;cursor:pointer;font-weight:700}
 
-  dialog.lightbox{
-    padding:0;border:0;background:transparent;max-width:min(94vw,1200px);max-height:92vh;overflow:visible;
-  }
-  dialog.lightbox::backdrop{background:rgba(10,26,31,.9)}
-  .lightbox img{max-width:100%;max-height:88vh;border-radius:14px}
-  .lightbox .x{
-    position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;
-    border:0;background:var(--mint);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;font-weight:700;
-  }
+  /* Reviews and press: the Wigan Today quote leads, the Google rating sits under it */
+  .press{margin:0;max-width:60rem}
+  .press blockquote{margin:0}
+  .press blockquote p{font-family:var(--display);font-weight:500;font-size:clamp(1.75rem,4.6vw,3.6rem);line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+  .press figcaption{margin-top:1.75rem;color:var(--muted);max-width:38rem}
+  .press figcaption b{color:var(--ink)}
+  .press-note{color:var(--muted);max-width:38rem;margin-top:.75rem}
+  .press-link{display:inline-block;margin-top:1.25rem;font-weight:700;text-underline-offset:6px;text-decoration-color:var(--mint);text-decoration-thickness:2px}
+  .press-link:hover{color:var(--mint)}
+  .rating-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;margin-top:clamp(2.5rem,5vw,3.75rem);padding:clamp(1.5rem,3vw,2rem) clamp(1.5rem,3.5vw,2.5rem);border-radius:24px;background:var(--grad);color:#07070c}
+  .rating-card .stars{color:#07070c}
+  .rating-card .stars svg{width:22px;height:22px}
+  .rating-card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.2;letter-spacing:-.02em;margin-top:.5rem}
+  .rating-card p{font-weight:500;max-width:24rem}
 
-  /* Hero rating chip */
-  .chips{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
-  .rate-chip{
-    display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .95rem .4rem .8rem;
-    border-radius:999px;background:rgba(16,218,164,.14);color:var(--mint);
-    font-size:.95rem;font-weight:600;text-decoration:none;transition:background .18s;
-  }
-  .rate-chip:hover{background:rgba(16,218,164,.26)}
-  .stars{display:inline-flex;gap:2px}
-  .stars svg{width:16px;height:16px;fill:currentColor}
-
-  /* Reviews and press */
-  .reviews-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.25rem}
-  .rating-card{
-    display:flex;flex-direction:column;align-items:flex-start;gap:1rem;
-    padding:clamp(1.5rem,3.5vw,2.5rem);border-radius:22px;background:var(--ink);color:var(--on-ink);
-  }
-  .rating-score{font-family:var(--display);font-weight:900;font-size:clamp(5rem,10vw,7.5rem);line-height:.85;color:#fff}
-  .rating-card .stars{color:var(--mint)}
-  .rating-card .stars svg{width:28px;height:28px}
-  .rating-card h3{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3vw,2.3rem);line-height:1;color:#fff}
-  .rating-card p{color:var(--on-ink-muted);max-width:26rem}
-  .rating-card .btn{margin-top:auto}
-  .press-card{
-    display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;
-    padding:clamp(1.5rem,3.5vw,2.5rem);border-radius:22px;background:var(--paper);border:1px solid var(--line);
-  }
-  .press-tag{padding:.25rem .8rem;border-radius:999px;background:var(--mint-tint);color:#0B5B45;font-weight:600;font-size:.9rem}
-  .press-card blockquote{margin:0}
-  .press-card blockquote p{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.02}
-  .press-by{color:var(--slate);font-size:.98rem;max-width:32rem}
-  .press-by b{color:var(--ink)}
-  .press-note{color:var(--slate);max-width:32rem}
-  .press-link{font-weight:600;text-underline-offset:5px;text-decoration-color:var(--mint);text-decoration-thickness:2px}
-  .press-link:hover{color:#0B5B45}
-
-  /* Listen (full width, no frame) */
-  .listen{background:var(--ink);color:var(--on-ink);padding-block:clamp(3.5rem,8vw,6.5rem)}
-  .listen h2{color:#fff}
-  .listen-card{
-    display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;
-    padding:clamp(1.5rem,4vw,3rem);border-radius:22px;
-    background:var(--ink-2);border:1px solid rgba(233,243,241,.1);
-  }
+  /* Listen */
+  .listen-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:clamp(1.75rem,4vw,3.25rem);border-radius:28px;background:var(--bg-2);border:1px solid var(--line)}
   .listen-text{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
-  .listen-card h3{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;color:#fff}
-  .listen-card p{color:var(--on-ink-muted);max-width:30rem}
+  .listen-card h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}
+  .listen-card p{color:var(--muted);max-width:30rem}
   .eq{display:flex;align-items:flex-end;gap:6px;height:120px}
-  .eq i{display:block;width:9px;height:30%;background:var(--mint);border-radius:4px;transform-origin:bottom}
+  .eq i{display:block;width:9px;height:30%;background:linear-gradient(to top,var(--mint),var(--azure) 55%,var(--violet));background-size:100% 120px;background-position:bottom;border-radius:5px;transform-origin:bottom}
   .eq i:nth-child(7n+1){height:28%}.eq i:nth-child(7n+2){height:62%}.eq i:nth-child(7n+3){height:40%}
   .eq i:nth-child(7n+4){height:85%}.eq i:nth-child(7n+5){height:50%}.eq i:nth-child(7n+6){height:72%}
   .eq i:nth-child(7n+7){height:34%}
   .listen-card:hover .eq i,.listen-card:focus-within .eq i{animation:eq .8s ease-in-out infinite alternate}
   .listen-card:hover .eq i:nth-child(2n),.listen-card:focus-within .eq i:nth-child(2n){animation-duration:.6s}
   .listen-card:hover .eq i:nth-child(3n),.listen-card:focus-within .eq i:nth-child(3n){animation-duration:1s}
-  @keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+  @keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1.1)}}
 
   /* Booking */
-  .book-grid{display:grid;grid-template-columns:1fr;gap:clamp(2rem,6vw,5.5rem);align-items:start}
-  .book-copy h2{margin-bottom:1.25rem}
-  .steps{margin:2.25rem 0 2rem;display:grid;gap:1.25rem;counter-reset:step}
-  .steps li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;counter-increment:step}
-  .steps li::before{
-    content:counter(step);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
-    background:var(--ink);color:var(--mint);font-family:var(--display);font-weight:800;font-size:1.4rem;
-  }
+  .book-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+  .book-copy{position:sticky;top:110px}
+  .steps{margin:2.25rem 0 0;display:grid;gap:1.4rem;counter-reset:step}
+  .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start;counter-increment:step}
+  .steps li::before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--grad);color:#07070c;font-family:var(--display);font-weight:600;font-size:1rem}
   .steps b{display:block;font-size:1.05rem}
-  .steps span{color:var(--slate)}
-  .direct{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem}
-  .direct small{color:var(--slate)}
+  .steps span{color:var(--muted)}
 
-  .form{
-    padding:clamp(1.5rem,3vw,2.25rem);background:var(--card);border:1px solid var(--line);border-radius:26px;
-    display:grid;gap:1.1rem;
-  }
-  .form h3{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-  .field{display:grid;gap:.4rem;align-content:start}
+  .form{padding:clamp(1.5rem,3vw,2.5rem);background:var(--bg-2);border:1px solid var(--line);border-radius:28px;display:grid;gap:1.15rem}
+  .form h3{font-family:var(--display);font-weight:600;font-size:1.75rem;line-height:1.1;letter-spacing:-.02em}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.15rem}
+  .field{display:grid;gap:.45rem;align-content:start}
   .field label,.field .lab{font-weight:600;font-size:.95rem}
-  .field input,.field select,.field textarea{
-    width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;
-    font:inherit;color:var(--ink);background:var(--paper);
-    transition:border-color .15s,background .15s;
-  }
-  .field input:hover,.field select:hover,.field textarea:hover,.pick:hover{border-color:#9DB3AE}
-  .field input:focus,.field select:focus,.field textarea:focus,.pick:focus-visible{
-    outline:none;border-color:var(--mint-deep);background:#fff;box-shadow:0 0 0 3px rgba(16,218,164,.3);
-  }
-  .field textarea{min-height:110px;resize:vertical}
-  .field select{min-height:48px}
-  .pick{
-    display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:48px;
-    padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
-    font:inherit;text-align:left;color:var(--slate);cursor:pointer;transition:border-color .15s,background .15s;
-  }
-  .pick svg{width:20px;height:20px;flex:none;color:var(--ink)}
+  .field input,.field select,.field textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--line-ctl);border-radius:14px;font:inherit;font-size:1rem;color:var(--ink);background-color:rgba(255,255,255,.03);transition:border-color .15s,background .15s,box-shadow .15s}
+  .field input::placeholder,.field textarea::placeholder{color:#8a8aa0}
+  .field select option{background:var(--bg-2);color:var(--ink)}
+  .field input:hover,.field select:hover,.field textarea:hover,.pick:hover{border-color:rgba(255,255,255,.6)}
+  .field input:focus,.field select:focus,.field textarea:focus,.pick:focus-visible{outline:none;border-color:var(--mint);background-color:rgba(255,255,255,.05);box-shadow:0 0 0 3px rgba(16,218,164,.22)}
+  .field textarea{min-height:120px;resize:vertical}
+  .field select{min-height:50px;-webkit-appearance:none;appearance:none;padding-right:2.75rem;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a6a6bc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:20px}
+  .pick{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:50px;padding:.8rem 1rem;border:1px solid var(--line-ctl);border-radius:14px;background:rgba(255,255,255,.03);font:inherit;font-size:1rem;text-align:left;color:#8a8aa0;cursor:pointer;transition:border-color .15s,background .15s}
+  .pick svg{width:20px;height:20px;flex:none;color:var(--muted)}
   .field.has-value .pick{color:var(--ink)}
   .field.invalid input,.field.invalid select,.field.invalid textarea,.field.invalid .pick{border-color:var(--danger)}
-  .err{color:var(--danger);font-size:.9rem;font-weight:500}
+  .err{color:var(--danger);font-size:.9rem;font-weight:600}
   .ac{position:relative}
-  .ac-list{
-    position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.35rem;list-style:none;
-    background:var(--card);border:1.5px solid var(--line);border-radius:12px;
-    box-shadow:0 14px 32px rgba(10,26,31,.18);max-height:280px;overflow:auto;
-  }
-  .ac-list li{padding:.6rem .75rem;border-radius:8px;cursor:pointer;min-height:46px;display:grid;align-content:center;gap:.1rem}
+  .ac-list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:.35rem;list-style:none;background:var(--bg-3);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5);max-height:280px;overflow:auto}
+  .ac-list li{padding:.6rem .75rem;border-radius:10px;cursor:pointer;min-height:46px;display:grid;align-content:center;gap:.1rem}
   .ac-list li b{font-weight:600}
-  .ac-list li small{color:var(--slate);font-size:.85rem}
-  .ac-list li:hover,.ac-list li[aria-selected="true"]{background:var(--mint-tint)}
-  .ac-list li.ac-note{color:var(--slate);cursor:default;font-size:.92rem}
+  .ac-list li small{color:var(--muted);font-size:.85rem}
+  .ac-list li:hover,.ac-list li[aria-selected="true"]{background:rgba(255,255,255,.07)}
+  .ac-list li.ac-note{color:var(--muted);cursor:default;font-size:.92rem}
   .ac-list li.ac-note:hover{background:transparent}
   .form .btn{width:100%}
-  .form .fine{font-size:.9rem;color:var(--slate)}
+  .form .fine{font-size:.92rem;color:var(--muted)}
   .form .fine.error{color:var(--danger);font-weight:600}
 
   /* Date and time sheets */
-  dialog.sheet{
-    width:min(390px,calc(100vw - 2rem));padding:0;border:0;border-radius:24px;
-    background:var(--card);color:var(--ink);overflow:auto;max-height:92vh;
-  }
-  dialog.sheet::backdrop{background:rgba(10,26,31,.6)}
-  .sheet-in{padding:1.25rem}
+  dialog.sheet{overscroll-behavior:contain;width:min(390px,calc(100vw - 2rem));padding:0;border:1px solid var(--line-2);border-radius:26px;background:var(--bg-2);color:var(--ink);overflow:auto;max-height:92vh}
+  dialog.sheet::backdrop{background:rgba(7,7,12,.7);backdrop-filter:blur(4px)}
+  .sheet-in{padding:1.35rem}
   .sheet-foot{display:flex;gap:.75rem;margin-top:1.25rem}
   .sheet-foot .btn{flex:1}
-  .sheet h3{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1}
-
-  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.9rem}
-  .cal-nav{
-    width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);
-    display:grid;place-items:center;cursor:pointer;color:var(--ink);
-  }
+  .sheet h3{font-family:var(--display);font-weight:600;font-size:1.35rem;line-height:1.1;letter-spacing:-.02em}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
+  .cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-ctl);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
   .cal-nav svg{width:20px;height:20px}
-  .cal-nav:disabled{opacity:.35;cursor:default}
-  .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .cal-dow span{text-align:center;font-size:.8rem;color:var(--slate);padding-bottom:.35rem;font-weight:600}
-  .day{
-    aspect-ratio:1;min-height:42px;border:0;border-radius:12px;background:transparent;
-    font:inherit;font-weight:600;color:var(--ink);cursor:pointer;
-  }
-  .day:hover:not(:disabled){background:var(--mint-tint)}
-  .day:disabled{color:#A5B5B2;cursor:default;font-weight:400}
-  .day.today{box-shadow:inset 0 0 0 2px var(--ink)}
-  .day.sel{background:var(--mint);color:var(--ink)}
-
-  .t-preview{margin:.35rem 0 0;color:var(--slate);font-size:.95rem}
+  .cal-nav:disabled{opacity:.3;cursor:default}
+  .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .cal-dow span{text-align:center;font-size:.8rem;color:var(--muted);padding-bottom:.35rem;font-weight:600}
+  .day{aspect-ratio:1;min-height:42px;border:0;border-radius:50%;background:transparent;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+  .day:hover:not(:disabled){background:rgba(255,255,255,.08)}
+  .day:disabled{color:#4d4d60;cursor:default;font-weight:400}
+  .day.today{box-shadow:inset 0 0 0 1px var(--line-2)}
+  .day.sel{background:var(--grad);color:#07070c}
+  .t-preview{margin:.35rem 0 0;color:var(--muted);font-size:.95rem}
   .t-group{margin-top:1.1rem}
   .t-group h4{margin-bottom:.5rem;font-size:.95rem;font-weight:700}
   .t-grid{display:grid;gap:6px}
-  .t-hours{grid-template-columns:repeat(6,1fr)}
-  .t-mins{grid-template-columns:repeat(4,1fr)}
-  .t-ampm{grid-template-columns:repeat(2,1fr)}
-  .chip{
-    min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
-    font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s;
-  }
-  .chip:hover{border-color:var(--mint-deep)}
-  .chip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint)}
+  .t-hours{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .t-mins{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .t-ampm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chip{min-height:46px;border:1px solid var(--line-ctl);border-radius:14px;background:transparent;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+  .chip:hover{border-color:rgba(255,255,255,.6)}
+  .chip[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#07070c}
 
-  /* Footer (full width, no frame) */
-  .foot{background:var(--ink);color:var(--on-ink);padding-block:clamp(3rem,6vw,5rem) 2rem}
-  .foot-top{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(233,243,241,.14)}
-  .foot h2{color:#fff;font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:.75rem}
-  .foot p{color:var(--on-ink-muted)}
+  /* Footer */
+  .foot{padding-block:clamp(3.5rem,7vw,5.5rem) 2rem;border-top:1px solid var(--line)}
+  .foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
+  .foot p{color:var(--muted);margin-top:.75rem}
   .social{display:flex;flex-wrap:wrap;gap:.6rem;align-content:flex-start}
-  .social a{
-    display:inline-block;padding:.55rem 1.1rem;border:1.5px solid rgba(233,243,241,.28);border-radius:999px;
-    text-decoration:none;font-weight:500;transition:border-color .18s,color .18s,background .18s;
+  .social a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.15rem;border:1px solid var(--line-2);border-radius:999px;text-decoration:none;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+  .social a:hover{background:#fff;border-color:#fff;color:#07070c}
+  .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-top:1.75rem;font-size:.95rem;color:var(--muted)}
+
+  /* ---------- Motion ----------
+     Transform and opacity only. Each plays once (the waveform and hero on load, the rest as they
+     scroll into view) and none of it runs for visitors who ask for reduced motion. */
+  :root{--ease:cubic-bezier(.2,.7,.2,1)}
+  .hero h1 .line{display:block}
+  .links a:not(.btn){position:relative}
+  .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+  .links a:not(.btn):hover::after{transform:scaleX(1)}
+  @media (prefers-reduced-motion:no-preference){
+    /* Hero: the headline rises line by line from behind a mask, the photo comes into focus */
+    .hero h1 .line{overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+    .hero h1 .line > span{display:block;animation:rise .95s var(--ease) both}
+    .hero h1 .line + .line > span{animation-delay:.09s}
+    .hero .rating{animation:fade-up .7s var(--ease) both}
+    .hero .lead{animation:fade-up .8s .22s var(--ease) both}
+    .hero .cta-row{animation:fade-up .8s .32s var(--ease) both}
+    .hero-photo img{animation:develop 1.3s .1s var(--ease) both}
+
+    /* Scroll reveals: the script tags elements, then untags them once they've arrived */
+    [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+    [data-reveal="track"]{transform:translateX(-32px)}
+    [data-reveal="photo"]{transform:none}
+    [data-reveal="photo"] img{transform:scale(1.14);transition:transform 1.3s var(--ease);transition-delay:var(--d,0ms)}
+    [data-reveal="step"]{transform:scale(.92)}
+    [data-reveal].in{opacity:1;transform:none}
+    [data-reveal="photo"].in img{transform:none}
+    /* Listen card: the equaliser bars rise when it comes into view */
+    .eq[data-reveal]{opacity:1;transform:none}
+    .eq[data-reveal] i{transform:scaleY(.04);transition:transform .9s var(--ease);transition-delay:calc(var(--i,0) * 45ms)}
+    .eq[data-reveal].in i{transform:none}
+    /* The Wigan Today quote lights up word by word as it scrolls through, like lyrics */
+    .press .w{opacity:.22;transition:opacity .4s}
+    .press .w.lit{opacity:1}
+    /* An event row was picked: show the field it filled in, once the page has scrolled there */
+    .field.flash select{animation:flash 1.7s .5s var(--ease)}
   }
-  .social a:hover{border-color:var(--mint);color:var(--ink);background:var(--mint)}
-  .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-top:1.75rem;font-size:.95rem;color:var(--on-ink-muted)}
+  @keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+  @keyframes fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes develop{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+  @keyframes flash{0%{border-color:var(--mint);box-shadow:0 0 0 0 rgba(16,218,164,.6)}60%{border-color:var(--mint);box-shadow:0 0 0 12px rgba(16,218,164,0)}100%{box-shadow:0 0 0 0 rgba(16,218,164,0)}}
 
   /* Responsive */
   @media (max-width:980px){
-    .hero-inner{grid-template-columns:1fr;align-items:start}
-    .hero{--logo-opacity:.09}
-    .hero::before{background-position:50% 12%}
-    .hero-photo{aspect-ratio:4/3;max-height:none;justify-self:stretch}
-    .about-grid,.book-grid,.foot-top,.reviews-grid{grid-template-columns:1fr}
-    .about-photo{aspect-ratio:4/3}
-    .stats-grid{grid-template-columns:1fr 1fr}
-    .stat:nth-child(3){border-left:0;padding-left:0}
-    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .hero-inner{grid-template-columns:minmax(0,1fr);align-items:start}
+    .hero-visual{justify-self:stretch}
+    .hero-photo{aspect-ratio:4/3;max-height:none}
+    .about-grid,.book-grid,.foot-top{grid-template-columns:minmax(0,1fr)}
+    .book-copy{position:static}
+    .rating-card{grid-template-columns:minmax(0,1fr);justify-items:start}
   }
   @media (max-width:860px){
     .menu-btn{display:grid}
-    .links{
-      position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:flex-start;gap:1.1rem;
-      padding:1.25rem var(--gutter) 1.75rem;background:var(--ink);
-    }
+    .links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:flex-start;gap:1.15rem;padding:1.25rem var(--gutter) 1.75rem;background:rgba(7,7,12,.96);border-bottom:1px solid var(--line)}
     .links.open{display:flex}
+    .links a{font-size:1.1rem;color:var(--ink)}
     .links .only-mobile{display:block}
-    .nav.open{background:var(--ink)}
   }
   @media (max-width:640px){
     .nav-cta{display:none}
-    .event{grid-template-columns:1fr auto}
-    .event p{grid-column:1;grid-row:2}
+    .event{grid-template-columns:minmax(0,1fr) auto}
+    .event .ev-desc{grid-column:1;grid-row:2}
     .event .go{grid-column:2;grid-row:1 / span 2}
-    .row{grid-template-columns:1fr}
-    .listen-card{grid-template-columns:1fr}
+    .row{grid-template-columns:minmax(0,1fr)}
+    .listen-card{grid-template-columns:minmax(0,1fr)}
     .eq{height:72px}
-    .gallery,.gallery[data-count]{grid-template-columns:1fr;grid-auto-rows:240px}
-    .gallery .tile,.gallery[data-count] .tile{grid-column:1 / -1!important;grid-row:auto!important}
-    .deck{height:104px}
-    dialog.sheet{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0}
-    .sheet-in{padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))}
+    .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .gallery .tile,.gallery[data-count] .tile:not(:first-child){grid-column:span 1;aspect-ratio:1}
+    .gallery .tile:first-child{grid-column:1 / -1;aspect-ratio:4/3}
+    .gallery[data-count="2"] .tile:last-child,.gallery[data-count="4"] .tile:last-child{grid-column:1 / -1;aspect-ratio:4/3}
+    .deck{height:96px}
+    dialog.sheet{width:100%;max-width:none;margin:auto 0 0;border-radius:26px 26px 0 0}
+    .sheet-in{padding-bottom:calc(1.35rem + env(safe-area-inset-bottom))}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -463,17 +350,20 @@
 
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <!-- ============ HERO ============ -->
-<header class="hero" id="top">
+<header class="site-head">
   <nav class="nav" id="nav" aria-label="Main">
     <div class="wrap nav-in">
       <a class="brand" href="#top" aria-label="Oliver Newton, back to top">
-        <img src="https://olivernewton.uk/oliver-logo.webp" alt="" onerror="this.remove()">
-        <span>OLIVER NEWTON</span>
+        <img src="images/logo.png" alt="" width="425" height="409" onerror="this.remove()">
+        <span translate="no">OLIVER NEWTON</span>
       </a>
       <ul class="links" id="links">
         <li><a href="#about">About</a></li>
@@ -481,131 +371,92 @@
         <li><a href="#gallery" id="galleryLink">Gallery</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#listen">Listen</a></li>
-        <li class="only-mobile"><a class="btn btn-mint" href="#book">Book Oliver</a></li>
+        <li class="only-mobile"><a class="btn btn-grad" href="#book">Book Oliver</a></li>
       </ul>
       <div class="nav-right">
-        <a class="btn btn-mint nav-cta" href="#book">Book Oliver</a>
+        <a class="btn btn-grad nav-cta" href="#book">Book Oliver</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </button>
       </div>
     </div>
   </nav>
+</header>
 
+<main id="main">
+<div class="hero" id="top">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <div class="chips">
-      <p class="where">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        Wigan, UK
-      </p>
-      <a class="rate-chip" href="#reviews" aria-label="Rated 5 stars on Google. See reviews.">
+      <a class="rating" href="#reviews" aria-label="Rated 5 stars on Google. See reviews.">
         <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
         Rated 5 stars on Google
       </a>
-      </div>
-      <h1>Young DJ</h1>
-      <p class="lead">Oliver Newton is a 14-year-old DJ from Wigan, bringing high-energy sets and seamless mixes to birthday parties, school discos, and community events across the borough.</p>
-      <ul class="tags" aria-label="Event types">
-        <li>Birthday parties</li>
-        <li>School discos</li>
-        <li>Youth events</li>
-        <li>Community celebrations</li>
-      </ul>
+      <h1><span class="line"><span>Young DJ</span></span> <span class="line"><span>in Wigan</span></span></h1>
+      <p class="lead">Oliver Newton is 14 and brings high-energy sets and seamless mixes to birthday parties, school discos, youth events and community celebrations across the borough.</p>
       <div class="cta-row">
-        <a class="btn btn-mint" href="#book">Book Oliver</a>
+        <a class="btn btn-grad" href="#book">Book Oliver</a>
         <a class="btn btn-ghost" href="#listen">Hear a mix</a>
       </div>
     </div>
 
-    <figure class="hero-photo slot">
-      <div class="slot-label">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        <span>Hero photo<br>images/hero.jpg</span>
-      </div>
-      <img src="images/hero.jpg" alt="Oliver Newton at the decks in headphones, looking out over the dance floor" onerror="this.remove()">
-      <figcaption>Oliver Newton, DJ</figcaption>
-    </figure>
+    <div class="hero-visual">
+      <figure class="hero-photo slot">
+        <img src="images/hero.jpg" alt="Oliver Newton at the decks in headphones, looking out over the dance floor" width="1000" height="1333" fetchpriority="high" onerror="this.remove()">
+      </figure>
+    </div>
   </div>
 
   <div class="deck">
     <span class="deck-hint">Move across the waveform to scrub it</span>
     <canvas id="wave" aria-hidden="true"></canvas>
   </div>
-</header>
-
-<main>
-
-<!-- ============ STATS ============ -->
-<section class="stats" aria-label="At a glance">
-  <div class="wrap stats-grid">
-    <div class="stat"><b>14</b><span>Years old</span></div>
-    <div class="stat"><b>All</b><span>Ages welcome</span></div>
-    <div class="stat"><b>5+</b><span>Event types</span></div>
-    <div class="stat"><b>7</b><span>Areas covered, and more nearby</span></div>
-  </div>
-</section>
+</div>
 
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo slot">
-      <div class="slot-label">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        <span>About photo<br>images/about.jpg</span>
-      </div>
-      <img src="images/about.jpg" alt="Oliver Newton concentrating on the decks under purple stage lights" loading="lazy" onerror="this.remove()">
-    </figure>
-
+    <h2>Music-first, every event.</h2>
     <div class="about-copy">
-      <h2>Music-first, every event.</h2>
       <p>From first song to last dance, Oliver reads the room and keeps the floor moving, blending chart hits, throwbacks, and crowd requests into one continuous mix.</p>
-      <p>Available across Wigan and the surrounding areas.</p>
-      <p class="areas-title">Areas covered</p>
-      <ul class="areas">
-        <li>Wigan</li><li>Standish</li><li>Orrell</li><li>Winstanley</li>
-        <li>Whelley</li><li>Ince</li><li>Shevington</li>
-        <li class="more">and nearby</li>
-      </ul>
+      <p class="areas">All ages welcome. Available across Wigan, Standish, Orrell, Winstanley, Whelley, Ince, Shevington and nearby areas.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ EVENTS ============ -->
-<section class="events-wrap section" id="events">
+<section class="section" id="events">
   <div class="wrap">
     <div class="section-head">
       <h2>Book for any occasion</h2>
-      <p class="lede">Pick the event you're planning and the enquiry form fills in for you.</p>
+      <p class="lede">Pick the event you’re planning and the enquiry form fills in for you.</p>
     </div>
-
-    <div class="events" role="list">
-      <button class="event" type="button" role="listitem" data-event="Birthday party">
-        <h3>Birthday Parties</h3>
-        <p>Keep the birthday crowd moving from first song to last dance.</p>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="School disco">
-        <h3>School Discos</h3>
-        <p>Chart hits and crowd favourites for the whole hall.</p>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="Local youth event">
-        <h3>Local Youth Events</h3>
-        <p>Sets that suit clubs, groups and youth nights.</p>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="Community celebration">
-        <h3>Community Celebrations</h3>
-        <p>Music for fundraisers, fetes and neighbourhood get-togethers.</p>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </button>
-      <button class="event" type="button" role="listitem" data-event="Special occasion">
-        <h3>Special Occasions</h3>
-        <p>Tell Oliver what you're planning and he'll shape the set around it.</p>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      </button>
-    </div>
+    <ul class="events">
+      <li><button class="event" type="button" data-event="Birthday party">
+          <span class="ev-title">Birthday parties</span>
+          <span class="ev-desc">Keep the birthday crowd moving from first song to last dance.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="School disco">
+          <span class="ev-title">School discos</span>
+          <span class="ev-desc">Chart hits and crowd favourites for the whole hall.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="Local youth event">
+          <span class="ev-title">Local youth events</span>
+          <span class="ev-desc">Sets that suit clubs, groups and youth nights.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="Community celebration">
+          <span class="ev-title">Community celebrations</span>
+          <span class="ev-desc">Music for fundraisers, fetes and neighbourhood get-togethers.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+      <li><button class="event" type="button" data-event="Special occasion">
+          <span class="ev-title">Special occasions</span>
+          <span class="ev-desc">Tell Oliver what you’re planning and he’ll shape the set around it.</span>
+          <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </button></li>
+    </ul>
   </div>
 </section>
 
@@ -614,12 +465,17 @@
 <section class="section" id="gallery">
   <div class="wrap">
     <div class="section-head">
-      <h2>From the gigs</h2>
+      <h2>On the decks</h2>
     </div>
-
     <div class="gallery" id="galleryGrid">
       <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton DJing on stage with his hand raised">
-        <img src="images/gig-1.jpg" alt="Oliver Newton DJing on stage with his hand raised, lit in purple and pink">
+        <img src="images/gig-1.jpg" width="1800" height="1200" alt="Oliver Newton DJing on stage with his hand raised, lit in purple and pink">
+      </button>
+      <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton at the decks in the studio, seen from behind">
+        <img src="images/studio-decks.jpg" width="1200" height="1200" alt="Oliver Newton at the decks, seen from behind, between two speakers in a studio lined with vinyl records" loading="lazy" style="object-position:50% 45%">
+      </button>
+      <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton mixing in the studio">
+        <img src="images/studio-room.jpg" width="1200" height="1200" alt="Oliver Newton mixing in the studio, with monitors, a keyboard and a neon studio sign behind him" loading="lazy" style="object-position:50% 35%">
       </button>
       <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton on the decks, purple lighting">
         <img src="images/gig-2.jpg" alt="Oliver Newton on the decks, purple lighting">
@@ -635,33 +491,30 @@
 </section>
 
 <!-- ============ REVIEWS AND PRESS ============ -->
-<section class="events-wrap section" id="reviews">
+<section class="section" id="reviews">
   <div class="wrap">
-    <div class="section-head">
-      <h2>What people say</h2>
-    </div>
+    <h2 class="sr-only">What people say</h2>
+    <figure class="press">
+      <blockquote>
+        <p>&ldquo;At 14, they&rsquo;re already some of the best DJs in Wigan and beyond.&rdquo;</p>
+      </blockquote>
+      <figcaption>
+        <b>Matthew Pye</b>, youth worker and music studio engineer, who has supported Oliver and fellow young DJ Leo&nbsp;B, speaking to Wigan Today
+      </figcaption>
+    </figure>
+    <p class="press-note">Wigan Today’s feature looks at how two 14-year-old DJs are helping bring music back to Wigan’s young people.</p>
+    <a class="press-link" href="https://www.wigantoday.net/your-world/young-wigan-djs-revive-music-culture-8827076" target="_blank" rel="noopener">Read the article on Wigan Today</a>
 
-    <div class="reviews-grid">
-      <article class="rating-card">
-        <div class="rating-score" aria-hidden="true">5.0</div>
+    <article class="rating-card">
+      <div>
         <div class="stars" role="img" aria-label="5 out of 5 stars">
           <svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg>
         </div>
         <h3>Rated 5 stars on Google</h3>
-        <p>Had Oliver at your event? Tell others how it went.</p>
-        <a class="btn btn-mint" href="https://g.page/Oliver%20Newton%20Wigan" target="_blank" rel="noopener">Leave a Google review</a>
-      </article>
-
-      <article class="press-card">
-        <span class="press-tag">As featured in Wigan Today</span>
-        <blockquote>
-          <p>&ldquo;At 14, they&rsquo;re already some of the best DJs in Wigan and beyond.&rdquo;</p>
-        </blockquote>
-        <p class="press-by"><b>Matthew Pye</b>, youth worker and music studio engineer, who has supported Oliver and fellow young DJ Leo B</p>
-        <p class="press-note">Wigan Today's feature looks at how two 14-year-old DJs are helping bring music back to Wigan's young people.</p>
-        <a class="press-link" href="https://www.wigantoday.net/your-world/young-wigan-djs-revive-music-culture-8827076" target="_blank" rel="noopener">Read the article on Wigan Today</a>
-      </article>
-    </div>
+      </div>
+      <p>Had Oliver at your event? Tell others how it went.</p>
+      <a class="btn btn-dark" href="https://g.page/Oliver%20Newton%20Wigan" target="_blank" rel="noopener">Leave a Google review</a>
+    </article>
   </div>
 </section>
 
@@ -670,19 +523,14 @@
   <img id="lbImg" alt="">
 </dialog>
 
-</main>
-
 <!-- ============ LISTEN ============ -->
-<section class="listen" id="listen">
+<section class="section" id="listen">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Listen to the mixes</h2>
-    </div>
     <article class="listen-card">
       <div class="listen-text">
-        <h3>Latest set</h3>
+        <h2>Listen to the mixes</h2>
         <p>A fresh mix showing off the blend of energy and flow Oliver brings to every booking.</p>
-        <a class="btn btn-mint" href="https://olivernewton.uk/mixes">Listen now</a>
+        <a class="btn btn-grad" href="https://olivernewton.uk/mixes">Listen now</a>
       </div>
       <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </article>
@@ -693,11 +541,10 @@
 <section class="section" id="book">
   <div class="wrap book-grid">
     <div class="book-copy">
-      <h2>Let's make it unforgettable.</h2>
+      <h2>Let’s make it unforgettable.</h2>
       <p class="lede">Get in touch to check availability and lock in Oliver for your next event.</p>
-
       <ol class="steps">
-        <li><div><b>Send your details</b><span>The occasion, the date, the time and where it's happening.</span></div></li>
+        <li><div><b>Send your details</b><span>The occasion, the date, the time and where it’s happening.</span></div></li>
         <li><div><b>Check availability</b><span>The form opens WhatsApp, with your details filled in. Then, Oliver replies to confirm the date is free.</span></div></li>
         <li><div><b>Lock in Oliver</b><span>Once you've confirmed, the date is booked.</span></div></li>
       </ol>
@@ -705,7 +552,7 @@
 
     <form class="form" id="enquiry" novalidate>
       <h3>Check a date!</h3>
-      <p class="fine">I'd love to DJ for you, let me know the details.</p>
+      <p class="fine">I’d love to DJ for you. Let me know the details.</p>
       <p class="fine">All fields are required.</p>
 
       <div class="field" id="fld-name">
@@ -730,7 +577,7 @@
 
       <div class="field" id="fld-eventOther" hidden>
         <label for="f-event-other">What kind of event?</label>
-        <input id="f-event-other" name="eventOther" type="text" placeholder="For example, a christening or club presentation">
+        <input id="f-event-other" name="eventOther" type="text" placeholder="For example, a christening or club presentation…">
         <p class="err" id="e-eventOther" hidden></p>
       </div>
 
@@ -754,7 +601,6 @@
           <input type="hidden" id="f-time" name="time">
           <p class="err" id="e-time" hidden></p>
         </div>
-
         <div class="field" id="fld-endTime">
           <span class="lab" id="l-endTime">Finish time</span>
           <button class="pick" type="button" id="endBtn" aria-haspopup="dialog" aria-labelledby="l-endTime endVal">
@@ -771,7 +617,7 @@
         <div class="ac">
           <input id="f-address" name="address" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
                  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addrList"
-                 placeholder="Start typing a street, postcode or venue" required>
+                 placeholder="Start typing a street, postcode or venue…" required>
           <ul class="ac-list" id="addrList" role="listbox" aria-label="Address suggestions" hidden></ul>
         </div>
         <p class="err" id="e-address" hidden></p>
@@ -779,7 +625,7 @@
 
       <div class="field" id="fld-notes">
         <label for="f-notes">Tell Oliver about the event</label>
-        <textarea id="f-notes" name="notes" placeholder="Age group, music you love, anything Oliver should know" required></textarea>
+        <textarea id="f-notes" name="notes" placeholder="Age group, music you love, anything Oliver should know…" required></textarea>
         <p class="err" id="e-notes" hidden></p>
       </div>
 
@@ -800,16 +646,18 @@
       </div>
 
       <div class="field" id="fld-heardOther" hidden>
-        <label for="f-heard-other">Where did you hear about me?</label>
-        <input id="f-heard-other" name="heardOther" type="text" placeholder="For example, a flyer or a local newspaper">
+        <label for="f-heard-other">Where was that?</label>
+        <input id="f-heard-other" name="heardOther" type="text" placeholder="For example, a flyer or a local newspaper…">
         <p class="err" id="e-heardOther" hidden></p>
       </div>
 
-      <button class="btn btn-mint" type="submit">Send on WhatsApp</button>
+      <button class="btn btn-grad" type="submit">Send on WhatsApp</button>
       <p class="fine" id="formMsg" aria-live="polite">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
     </form>
   </div>
 </section>
+
+</main>
 
 <!-- Date picker sheet -->
 <dialog class="sheet" id="dateSheet" aria-label="Choose a date">
@@ -826,7 +674,7 @@
     <div class="cal-dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="sheet-foot">
-      <button class="btn btn-line" type="button" data-close>Cancel</button>
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
     </div>
   </div>
 </dialog>
@@ -836,7 +684,6 @@
   <div class="sheet-in">
     <h3 id="tTitle">Start time</h3>
     <p class="t-preview" id="tPreview" aria-live="polite">Choose an hour and minutes.</p>
-
     <div class="t-group">
       <h4>Hour</h4>
       <div class="t-grid t-hours" id="tHours" role="group" aria-label="Hour"></div>
@@ -849,10 +696,9 @@
       <h4>am or pm</h4>
       <div class="t-grid t-ampm" id="tAmpm" role="group" aria-label="am or pm"></div>
     </div>
-
     <div class="sheet-foot">
-      <button class="btn btn-line" type="button" data-close>Cancel</button>
-      <button class="btn btn-mint" type="button" id="tSet" disabled>Set time</button>
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-grad" type="button" id="tSet" disabled>Set time</button>
     </div>
   </div>
 </dialog>
@@ -876,8 +722,7 @@
     </div>
     <div class="foot-bottom">
       <a class="brand" href="#top" aria-label="Oliver Newton, back to top">
-        <img src="https://olivernewton.uk/oliver-logo.webp" alt="" onerror="this.remove()">
-        <span>OLIVER NEWTON</span>
+        <img src="images/logo.png" alt="Oliver Newton logo" width="425" height="409" onerror="this.remove()">
       </a>
       <span>&copy; 2026 Oliver Newton, Wigan, UK</span>
     </div>
@@ -909,12 +754,15 @@
     }
   });
 
-  /* Hero waveform: plays on its own, scrub by moving across it */
+  /* Hero waveform: loads in once (about 1.5s, under the 5s limit for moving content), then holds still.
+     Scrub by moving across it. */
   (function () {
     var c = $('wave');
     if (!c || !c.getContext) return;
     var ctx = c.getContext('2d');
-    var W = 0, H = 0, bars = [], pos = 0.36, scrub = false, last = 0, run = false;
+    var W = 0, H = 0, bars = [], pos = 0.36, grad = null;
+    /* On first view the track "loads" like on a CDJ: bars rise left to right, then the playhead appears */
+    var intro = (reduce || !('IntersectionObserver' in window)) ? 1 : 0, introStart = 0;
 
     function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
@@ -923,6 +771,8 @@
       W = r.width; H = r.height;
       c.width = Math.round(W * d); c.height = Math.round(H * d);
       ctx.setTransform(d, 0, 0, d, 0, 0);
+      grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, '#10daa4'); grad.addColorStop(0.52, '#3ea8ff'); grad.addColorStop(1, '#9b6bff');
       var n = Math.max(20, Math.floor(W / 8));
       bars = [];
       for (var i = 0; i < n; i++) {
@@ -931,37 +781,37 @@
         var beat = (i % 8 === 0) ? 0.35 : (i % 4 === 0 ? 0.2 : 0);
         bars.push(Math.min(1, (0.15 + rnd(i) * 0.5) * env * 1.25 + beat * rnd(i + 9)));
       }
-      draw(0);
+      draw();
     }
 
-    function draw(t) {
+    function draw() {
       ctx.clearRect(0, 0, W, H);
-      var n = bars.length, bw = W / n, mid = H / 2 + 6, s = t / 1000;
+      var n = bars.length, bw = W / n, mid = H / 2 + 6;
       for (var i = 0; i < n; i++) {
-        var played = i / n < pos;
-        var k = (played && !reduce) ? 1 + 0.1 * Math.sin(s * 7 - i * 0.4) : 1;
-        var h = Math.max(4, bars[i] * H * 0.72 * k);
-        ctx.fillStyle = played ? '#10daa4' : 'rgba(233,243,241,.26)';
+        var e = Math.min(1, Math.max(0, (intro - i / n * 0.6) / 0.4));
+        e = 1 - Math.pow(1 - e, 3);
+        if (!e) continue;
+        var h = Math.max(3, bars[i] * H * 0.7) * e;
+        ctx.fillStyle = i / n < pos ? grad : 'rgba(255,255,255,.13)';
         ctx.fillRect(i * bw + 1, mid - h / 2, Math.max(2, bw - 3), h);
       }
+      if (intro < 1) return;
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(pos * W - 1, 22, 2, H - 28);
     }
 
     function frame(t) {
-      if (!run) return;
-      if (!scrub) { pos += (t - last) / 1000 * 0.018; if (pos >= 1) pos = 0; }
-      last = t; draw(t);
-      requestAnimationFrame(frame);
+      if (!introStart) introStart = t;
+      intro = Math.min(1, (t - introStart) / 1500);
+      draw();
+      if (intro < 1) requestAnimationFrame(frame);
     }
 
     c.addEventListener('pointermove', function (e) {
       var r = c.getBoundingClientRect();
       pos = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      scrub = true;
-      if (reduce) draw(0);
+      if (intro >= 1) draw();
     });
-    c.addEventListener('pointerleave', function () { scrub = false; });
 
     var raf;
     window.addEventListener('resize', function () {
@@ -969,12 +819,13 @@
     });
 
     build();
-    if (!reduce && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        var on = entries[0].isIntersecting;
-        if (on && !run) { run = true; last = performance.now(); requestAnimationFrame(frame); }
-        if (!on) run = false;
-      }).observe(c);
+    if (intro < 1) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () { requestAnimationFrame(frame); }, 450);
+      });
+      io.observe(c);
     }
   })();
 
@@ -1005,6 +856,70 @@
   });
   $('lbClose').addEventListener('click', function () { lb.close(); });
   lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+
+  /* Motion: scroll reveals, the quote lighting up, and a flash on the field an event row fills */
+  (function () {
+    var canMove = !reduce && 'IntersectionObserver' in window;
+
+    /* An event row was picked: the form scrolls into view, then the "Type of event" field pulses */
+    document.querySelectorAll('.event').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = $('fld-event');
+        f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+        setTimeout(function () { f.classList.remove('flash'); }, 2400);
+      });
+    });
+
+    if (!canMove) return;
+
+    function tag(nodes, kind, step) {
+      Array.prototype.forEach.call(nodes, function (n, i) {
+        n.setAttribute('data-reveal', kind);
+        n.style.setProperty('--d', (i * step) + 'ms');
+      });
+    }
+    tag(document.querySelectorAll('.events li'), 'track', 70);
+    tag(document.querySelectorAll('#galleryGrid .tile'), 'photo', 90);
+    tag(document.querySelectorAll('.steps li'), 'step', 130);
+    tag(document.querySelectorAll('.rating-card'), 'card', 0);
+    document.querySelectorAll('.eq').forEach(function (eq) {
+      eq.setAttribute('data-reveal', 'eq');
+      eq.querySelectorAll('i').forEach(function (b, i) { b.style.setProperty('--i', i); });
+    });
+
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var n = en.target;
+        seen.unobserve(n);
+        n.classList.add('in');
+        /* hand the element back to its normal styles (hover zoom and so on) once it has arrived */
+        setTimeout(function () { n.removeAttribute('data-reveal'); n.classList.remove('in'); n.style.removeProperty('--d'); }, 1800 + (parseFloat(n.style.getPropertyValue('--d')) || 0));
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(function (n) { seen.observe(n); });
+
+    /* The quote: wrap each word, light them up in step with how far it has scrolled through */
+    var q = document.querySelector('.press blockquote p');
+    if (q) {
+      var ws = q.textContent.trim().split(/\s+/).map(function (t) {
+        var w = document.createElement('span'); w.className = 'w'; w.textContent = t; return w;
+      });
+      q.textContent = '';
+      ws.forEach(function (w, i) { if (i) q.appendChild(document.createTextNode(' ')); q.appendChild(w); });
+      var ticking = false;
+      function light() {
+        ticking = false;
+        var r = q.getBoundingClientRect(), vh = window.innerHeight;
+        var p = (vh * 0.85 - r.top) / (r.height + vh * 0.3);
+        var k = Math.round(Math.min(1, Math.max(0, p)) * ws.length);
+        for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('lit', i < k);
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(light); } }, { passive: true });
+      window.addEventListener('resize', light);
+      light();
+    }
+  })();
 
   /* ---------- Enquiry form ---------- */
   var form = $('enquiry'), msg = $('formMsg');
