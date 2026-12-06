@@ -180,6 +180,41 @@
   .social a:hover{background:#fff;border-color:#fff;color:#07070c}
   .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-top:1.75rem;font-size:.95rem;color:var(--muted)}
 
+  /* ---------- Motion ----------
+     Transform and opacity only, and none of it runs for visitors who ask for reduced motion. */
+  :root{--ease:cubic-bezier(.2,.7,.2,1)}
+  .hero h1 .line{display:block}
+  .links a:not(.btn){position:relative}
+  .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+  .links a:not(.btn):hover::after{transform:scaleX(1)}
+
+  /* Latest set: while it plays, a record slides out of the artwork sleeve and spins (33 rpm) */
+  .feature .art-wrap{isolation:isolate}
+  .vinyl{position:absolute;inset:4%;z-index:-1;border-radius:50%;transition:transform .9s var(--ease)}
+  .vinyl i{position:absolute;inset:0;border-radius:50%;
+    box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 30px rgba(0,0,0,.55);
+    background:
+      conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.16) 22deg,rgba(255,255,255,0) 55deg,
+        rgba(255,255,255,0) 160deg,rgba(62,168,255,.22) 190deg,rgba(255,255,255,0) 225deg,
+        rgba(255,255,255,0) 290deg,rgba(16,218,164,.18) 312deg,rgba(255,255,255,0) 340deg),
+      repeating-radial-gradient(circle at center,#2a2a33 0 1.5px,#0e0e12 1.5px 3.5px);
+    animation:spin 1.8s linear infinite;animation-play-state:paused}
+  .vinyl i::before{content:"";position:absolute;inset:32%;border-radius:50%;background:conic-gradient(from 0deg,#10daa4,#3ea8ff,#9b6bff,#10daa4)}
+  .vinyl i::after{content:"";position:absolute;inset:48.5%;border-radius:50%;background:#07070c}
+  .feature.is-playing .vinyl{transform:translateX(18%)}
+  .feature.is-playing .vinyl i{animation-play-state:running}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media (prefers-reduced-motion:no-preference){
+    .hero h1 .line{overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+    .hero h1 .line > span{display:block;animation:rise .95s var(--ease) both}
+    .hero .lead{animation:fade-up .8s .18s var(--ease) both}
+    .hero .cta-row{animation:fade-up .8s .28s var(--ease) both}
+    #featureHost{animation:fade-up .9s .35s var(--ease) both}
+  }
+  @keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+  @keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
   @media (max-width:860px){
     .hero-inner,.foot-top,.cta-card{grid-template-columns:minmax(0,1fr)}
     .cta-photo{min-height:0;aspect-ratio:4/3}
@@ -240,7 +275,7 @@
 <main id="main">
 <div class="hero">
   <div class="wrap hero-inner">
-    <h1>Mixes</h1>
+    <h1><span class="line"><span>Mixes</span></span></h1>
     <div>
       <p class="lead">Live sets and mixes from Oliver, showing the energy and flow he brings to every booking.</p>
       <div class="cta-row">
@@ -631,6 +666,8 @@
     var p = newPlayer(m), u = p.ui;
     var a = el('article', 'feature'); u.root = a;
     var wrap = el('div', 'art-wrap');
+    var vinyl = el('div', 'vinyl'); vinyl.setAttribute('aria-hidden', 'true'); vinyl.appendChild(el('i'));
+    wrap.appendChild(vinyl);
     wrap.appendChild(artBox(p, m, true));
     a.appendChild(wrap);
 

@@ -268,6 +268,47 @@
   .social a:hover{background:#fff;border-color:#fff;color:#07070c}
   .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-top:1.75rem;font-size:.95rem;color:var(--muted)}
 
+  /* ---------- Motion ----------
+     Transform and opacity only. Each plays once (the waveform and hero on load, the rest as they
+     scroll into view) and none of it runs for visitors who ask for reduced motion. */
+  :root{--ease:cubic-bezier(.2,.7,.2,1)}
+  .hero h1 .line{display:block}
+  .links a:not(.btn){position:relative}
+  .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+  .links a:not(.btn):hover::after{transform:scaleX(1)}
+  @media (prefers-reduced-motion:no-preference){
+    /* Hero: the headline rises line by line from behind a mask, the photo comes into focus */
+    .hero h1 .line{overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+    .hero h1 .line > span{display:block;animation:rise .95s var(--ease) both}
+    .hero h1 .line + .line > span{animation-delay:.09s}
+    .hero .rating{animation:fade-up .7s var(--ease) both}
+    .hero .lead{animation:fade-up .8s .22s var(--ease) both}
+    .hero .cta-row{animation:fade-up .8s .32s var(--ease) both}
+    .hero-photo img{animation:develop 1.3s .1s var(--ease) both}
+
+    /* Scroll reveals: the script tags elements, then untags them once they've arrived */
+    [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+    [data-reveal="track"]{transform:translateX(-32px)}
+    [data-reveal="photo"]{transform:none}
+    [data-reveal="photo"] img{transform:scale(1.14);transition:transform 1.3s var(--ease);transition-delay:var(--d,0ms)}
+    [data-reveal="step"]{transform:scale(.92)}
+    [data-reveal].in{opacity:1;transform:none}
+    [data-reveal="photo"].in img{transform:none}
+    /* Listen card: the equaliser bars rise when it comes into view */
+    .eq[data-reveal]{opacity:1;transform:none}
+    .eq[data-reveal] i{transform:scaleY(.04);transition:transform .9s var(--ease);transition-delay:calc(var(--i,0) * 45ms)}
+    .eq[data-reveal].in i{transform:none}
+    /* The Wigan Today quote lights up word by word as it scrolls through, like lyrics */
+    .press .w{opacity:.22;transition:opacity .4s}
+    .press .w.lit{opacity:1}
+    /* An event row was picked: show the field it filled in, once the page has scrolled there */
+    .field.flash select{animation:flash 1.7s .5s var(--ease)}
+  }
+  @keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+  @keyframes fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes develop{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+  @keyframes flash{0%{border-color:var(--mint);box-shadow:0 0 0 0 rgba(16,218,164,.6)}60%{border-color:var(--mint);box-shadow:0 0 0 12px rgba(16,218,164,0)}100%{box-shadow:0 0 0 0 rgba(16,218,164,0)}}
+
   /* Responsive */
   @media (max-width:980px){
     .hero-inner{grid-template-columns:minmax(0,1fr);align-items:start}
@@ -350,7 +391,7 @@
         <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
         Rated 5 stars on Google
       </a>
-      <h1>Young DJ<br>in Wigan</h1>
+      <h1><span class="line"><span>Young DJ</span></span> <span class="line"><span>in Wigan</span></span></h1>
       <p class="lead">Oliver Newton is 14 and brings high-energy sets and seamless mixes to birthday parties, school discos, youth events and community celebrations across the borough.</p>
       <div class="cta-row">
         <a class="btn btn-grad" href="#book">Book Oliver</a>
@@ -782,7 +823,7 @@
       var io = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
-        requestAnimationFrame(frame);
+        setTimeout(function () { requestAnimationFrame(frame); }, 450);
       });
       io.observe(c);
     }
@@ -815,6 +856,70 @@
   });
   $('lbClose').addEventListener('click', function () { lb.close(); });
   lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+
+  /* Motion: scroll reveals, the quote lighting up, and a flash on the field an event row fills */
+  (function () {
+    var canMove = !reduce && 'IntersectionObserver' in window;
+
+    /* An event row was picked: the form scrolls into view, then the "Type of event" field pulses */
+    document.querySelectorAll('.event').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = $('fld-event');
+        f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+        setTimeout(function () { f.classList.remove('flash'); }, 2400);
+      });
+    });
+
+    if (!canMove) return;
+
+    function tag(nodes, kind, step) {
+      Array.prototype.forEach.call(nodes, function (n, i) {
+        n.setAttribute('data-reveal', kind);
+        n.style.setProperty('--d', (i * step) + 'ms');
+      });
+    }
+    tag(document.querySelectorAll('.events li'), 'track', 70);
+    tag(document.querySelectorAll('#galleryGrid .tile'), 'photo', 90);
+    tag(document.querySelectorAll('.steps li'), 'step', 130);
+    tag(document.querySelectorAll('.rating-card'), 'card', 0);
+    document.querySelectorAll('.eq').forEach(function (eq) {
+      eq.setAttribute('data-reveal', 'eq');
+      eq.querySelectorAll('i').forEach(function (b, i) { b.style.setProperty('--i', i); });
+    });
+
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var n = en.target;
+        seen.unobserve(n);
+        n.classList.add('in');
+        /* hand the element back to its normal styles (hover zoom and so on) once it has arrived */
+        setTimeout(function () { n.removeAttribute('data-reveal'); n.classList.remove('in'); n.style.removeProperty('--d'); }, 1800 + (parseFloat(n.style.getPropertyValue('--d')) || 0));
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(function (n) { seen.observe(n); });
+
+    /* The quote: wrap each word, light them up in step with how far it has scrolled through */
+    var q = document.querySelector('.press blockquote p');
+    if (q) {
+      var ws = q.textContent.trim().split(/\s+/).map(function (t) {
+        var w = document.createElement('span'); w.className = 'w'; w.textContent = t; return w;
+      });
+      q.textContent = '';
+      ws.forEach(function (w, i) { if (i) q.appendChild(document.createTextNode(' ')); q.appendChild(w); });
+      var ticking = false;
+      function light() {
+        ticking = false;
+        var r = q.getBoundingClientRect(), vh = window.innerHeight;
+        var p = (vh * 0.85 - r.top) / (r.height + vh * 0.3);
+        var k = Math.round(Math.min(1, Math.max(0, p)) * ws.length);
+        for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('lit', i < k);
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(light); } }, { passive: true });
+      window.addEventListener('resize', light);
+      light();
+    }
+  })();
 
   /* ---------- Enquiry form ---------- */
   var form = $('enquiry'), msg = $('formMsg');
