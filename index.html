@@ -6,6 +6,19 @@
 <title>Oliver Newton | Young DJ in Wigan</title>
 <meta name="description" content="Oliver Newton is a young DJ from Wigan playing birthday parties, school discos, youth events and community celebrations across the borough.">
 <meta name="theme-color" content="#07070c">
+<link rel="canonical" href="https://olivernewton.uk/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Newton">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://olivernewton.uk/">
+<meta property="og:title" content="Oliver Newton | Young DJ in Wigan">
+<meta property="og:description" content="Oliver Newton is a young DJ from Wigan playing birthday parties, school discos, youth events and community celebrations across the borough.">
+<meta property="og:image" content="https://olivernewton.uk/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oliver Newton, young DJ in Wigan, at the decks">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://olivernewton.uk/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,17 +27,41 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "EntertainmentBusiness",
-  "name": "Oliver Newton",
-  "description": "Young DJ for birthday parties, school discos, youth events and community celebrations in Wigan.",
-  "url": "https://olivernewton.uk",
-  "telephone": "+447368803842",
-  "areaServed": ["Wigan", "Standish", "Orrell", "Winstanley", "Whelley", "Ince", "Shevington"],
-  "sameAs": [
-    "https://www.instagram.com/olivernewtonmusic",
-    "https://youtube.com/@olivernewtonmusic",
-    "https://www.tiktok.com/@olivernewtonmusic",
-    "https://twitch.tv/olivernewtonmusic"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://olivernewton.uk/#website",
+      "url": "https://olivernewton.uk/",
+      "name": "Oliver Newton",
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "https://olivernewton.uk/#business" }
+    },
+    {
+      "@type": "EntertainmentBusiness",
+      "@id": "https://olivernewton.uk/#business",
+      "name": "Oliver Newton",
+      "description": "Young DJ for birthday parties, school discos, youth events and community celebrations in Wigan.",
+      "url": "https://olivernewton.uk/",
+      "logo": "https://olivernewton.uk/images/logo.png",
+      "image": [
+        "https://olivernewton.uk/images/hero.jpg",
+        "https://olivernewton.uk/images/gig-1.jpg"
+      ],
+      "telephone": "+447368803842",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Wigan",
+        "addressRegion": "Greater Manchester",
+        "addressCountry": "GB"
+      },
+      "areaServed": ["Wigan", "Standish", "Orrell", "Winstanley", "Whelley", "Ince", "Shevington"],
+      "sameAs": [
+        "https://www.instagram.com/olivernewtonmusic",
+        "https://youtube.com/@olivernewtonmusic",
+        "https://www.tiktok.com/@olivernewtonmusic",
+        "https://twitch.tv/olivernewtonmusic"
+      ]
+    }
   ]
 }
 </script>
