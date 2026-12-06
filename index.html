@@ -133,11 +133,9 @@
   .deck-hint{position:absolute;left:var(--gutter);top:.6rem;font-size:.8rem;color:var(--muted);pointer-events:none}
 
   /* About */
-  .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
-  .about-photo{aspect-ratio:4/5;border-radius:28px}
-  .about-photo img{object-position:30% 40%}
+  .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.5rem clamp(2rem,6vw,5.5rem);align-items:start}
   .about-copy p{color:var(--muted);max-width:34rem;margin-top:1rem}
-  .about-copy h2 + p{margin-top:1.5rem}
+  .about-copy p:first-child{margin-top:.35rem;color:#d6d6e4;font-size:clamp(1.1rem,1.6vw,1.25rem)}
   .about-copy .areas{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
 
   /* Events */
@@ -276,7 +274,6 @@
     .hero-visual{justify-self:stretch}
     .hero-photo{aspect-ratio:4/3;max-height:none}
     .about-grid,.book-grid,.foot-top{grid-template-columns:minmax(0,1fr)}
-    .about-photo{aspect-ratio:4/3}
     .book-copy{position:static}
     .rating-card{grid-template-columns:minmax(0,1fr);justify-items:start}
   }
@@ -377,11 +374,8 @@
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="wrap about-grid">
-    <figure class="about-photo slot">
-      <img src="images/about.jpg" width="1400" height="933" alt="Oliver Newton concentrating on the decks under purple stage lights" loading="lazy" onerror="this.remove()">
-    </figure>
+    <h2>Music-first, every event.</h2>
     <div class="about-copy">
-      <h2>Music-first, every event.</h2>
       <p>From first song to last dance, Oliver reads the room and keeps the floor moving, blending chart hits, throwbacks, and crowd requests into one continuous mix.</p>
       <p class="areas">All ages welcome. Available across Wigan, Standish, Orrell, Winstanley, Whelley, Ince, Shevington and nearby areas.</p>
     </div>
@@ -435,6 +429,9 @@
     <div class="gallery" id="galleryGrid">
       <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton DJing on stage with his hand raised">
         <img src="images/gig-1.jpg" width="1800" height="1200" alt="Oliver Newton DJing on stage with his hand raised, lit in purple and pink">
+      </button>
+      <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton at the decks in the studio, seen from behind">
+        <img src="images/studio-decks.jpg" width="1200" height="1200" alt="Oliver Newton at the decks, seen from behind, between two speakers in a studio lined with vinyl records" loading="lazy" style="object-position:50% 45%">
       </button>
       <button class="tile slot" type="button" aria-label="Open photo: Oliver Newton mixing in the studio">
         <img src="images/studio-room.jpg" width="1200" height="1200" alt="Oliver Newton mixing in the studio, with monitors, a keyboard and a neon studio sign behind him" loading="lazy" style="object-position:50% 35%">
