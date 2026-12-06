@@ -67,11 +67,11 @@
   :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
 
   .wrap{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto}
-  .section{position:relative;padding-block:clamp(3.25rem,8vw,6.5rem)}
+  .section{position:relative;padding-block:clamp(3rem,6.5vw,5.25rem)}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .section-head{max-width:40rem;margin-bottom:clamp(2rem,4vw,3.25rem)}
   h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
   .lede{color:var(--muted);font-size:1.125rem;max-width:34rem;margin-top:1rem}
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
   /* Buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;border:1px solid transparent;font-family:var(--body);font-size:1rem;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-position .5s,background-color .2s,border-color .2s,color .2s,transform .2s}
@@ -113,34 +113,19 @@
     radial-gradient(50% 45% at 55% 100%,rgba(62,168,255,.16),transparent 70%),
     var(--bg)}
   .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-bottom:clamp(2.5rem,5vw,4rem)}
-  .chips{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
-  .where,.rate-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .95rem .4rem .75rem;border-radius:999px;font-size:.92rem;font-weight:600;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none}
-  .where svg{width:16px;height:16px;color:var(--mint)}
-  .rate-chip{transition:background .2s}
-  .rate-chip:hover{background:rgba(255,255,255,.09)}
+  .rating{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--mint)}
+  .rating:hover{text-decoration-line:underline}
   .stars{display:inline-flex;gap:2px;color:var(--mint)}
   .stars svg{width:15px;height:15px;fill:currentColor}
-  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(3rem,8vw,6.25rem);line-height:.98;letter-spacing:-.035em;margin:1.5rem 0 1.4rem}
-  .hero .lead{font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:33rem;color:#d6d6e4}
-  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 2.1rem}
-  .tags li{padding:.3rem .85rem;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);font-size:.9rem;font-weight:600}
-  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.75rem,7vw,5.75rem);line-height:1;letter-spacing:-.035em;margin:1.25rem 0 1.5rem}
+  .hero .lead{font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:31rem;color:#d6d6e4}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:2.25rem}
   .hero-visual{position:relative;width:100%;justify-self:end}
   .hero-photo{z-index:1;aspect-ratio:4/5;max-height:580px;width:100%;border-radius:28px;box-shadow:0 40px 90px -30px rgba(155,107,255,.55),0 0 0 1px rgba(255,255,255,.08)}
   .hero-photo img{object-position:50% 40%}
-  .hero-photo figcaption{position:absolute;left:1rem;bottom:1rem;z-index:2;display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .95rem;border-radius:999px;background:rgba(7,7,12,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:600;font-size:.92rem}
-  .hero-photo figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
   .deck{position:relative;z-index:1;height:120px;border-top:1px solid var(--line)}
   .deck canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
   .deck-hint{position:absolute;left:var(--gutter);top:.6rem;font-size:.8rem;color:var(--muted);pointer-events:none}
-
-  /* Stats */
-  .stats{border-bottom:1px solid var(--line)}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .stat{padding:clamp(1.5rem,3vw,2.25rem) clamp(1rem,2vw,2rem);border-left:1px solid var(--line)}
-  .stat:first-child{border-left:0;padding-left:0}
-  .stat b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:.35rem}
-  .stat span{color:var(--muted);font-size:.95rem}
 
   /* About */
   .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
@@ -148,10 +133,7 @@
   .about-photo img{object-position:30% 40%}
   .about-copy p{color:var(--muted);max-width:34rem;margin-top:1rem}
   .about-copy h2 + p{margin-top:1.5rem}
-  .about-copy .areas-title{margin:2.25rem 0 .8rem;font-weight:700;font-size:1rem;color:var(--ink)}
-  .areas{display:flex;flex-wrap:wrap;gap:.5rem}
-  .areas li{padding:.35rem .95rem;border:1px solid var(--line-2);border-radius:999px;font-size:.94rem;font-weight:600}
-  .areas li.more{border-style:dashed;color:var(--muted)}
+  .about-copy .areas{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
 
   /* Events */
   .events{border-top:1px solid var(--line)}
@@ -177,29 +159,25 @@
   .lightbox img{max-width:100%;max-height:88vh;border-radius:18px}
   .lightbox .x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#07070c;font-size:1.5rem;line-height:1;cursor:pointer;font-weight:700}
 
-  /* Reviews and press */
-  .reviews-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem}
-  .rating-card{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:clamp(1.75rem,3.5vw,2.75rem);border-radius:28px;background:var(--grad);color:#07070c}
-  .rating-score{font-family:var(--display);font-weight:700;font-size:clamp(4rem,9vw,6.5rem);line-height:.9;letter-spacing:-.04em}
-  .rating-card .stars{color:#07070c}
-  .rating-card .stars svg{width:26px;height:26px}
-  .rating-card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.15;letter-spacing:-.02em}
-  .rating-card p{max-width:26rem;font-weight:500}
-  .rating-card .btn{margin-top:auto}
-  .press-card{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;padding:clamp(1.75rem,3.5vw,2.75rem);border-radius:28px;background:var(--bg-2);border:1px solid var(--line)}
-  .press-tag{padding:.3rem .85rem;border-radius:999px;background:rgba(255,255,255,.06);font-weight:600;font-size:.88rem}
-  .press-card blockquote{margin:0}
-  .press-card blockquote p{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.02em}
-  .press-by{color:var(--muted);font-size:.98rem;max-width:32rem}
-  .press-by b{color:var(--ink)}
-  .press-note{color:var(--muted);max-width:32rem}
-  .press-link{font-weight:700;text-underline-offset:6px;text-decoration-color:var(--mint);text-decoration-thickness:2px}
+  /* Reviews and press: the Wigan Today quote leads, the Google rating sits under it */
+  .press{margin:0;max-width:60rem}
+  .press blockquote{margin:0}
+  .press blockquote p{font-family:var(--display);font-weight:500;font-size:clamp(1.75rem,4.6vw,3.6rem);line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+  .press figcaption{margin-top:1.75rem;color:var(--muted);max-width:38rem}
+  .press figcaption b{color:var(--ink)}
+  .press-note{color:var(--muted);max-width:38rem;margin-top:.75rem}
+  .press-link{display:inline-block;margin-top:1.25rem;font-weight:700;text-underline-offset:6px;text-decoration-color:var(--mint);text-decoration-thickness:2px}
   .press-link:hover{color:var(--mint)}
+  .rating-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;margin-top:clamp(2.5rem,5vw,3.75rem);padding:clamp(1.5rem,3vw,2rem) clamp(1.5rem,3.5vw,2.5rem);border-radius:24px;background:var(--grad);color:#07070c}
+  .rating-card .stars{color:#07070c}
+  .rating-card .stars svg{width:22px;height:22px}
+  .rating-card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.2;letter-spacing:-.02em;margin-top:.5rem}
+  .rating-card p{font-weight:500;max-width:24rem}
 
   /* Listen */
-  .listen-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:clamp(1.75rem,4vw,3.25rem);border-radius:28px;border:1px solid transparent;background:linear-gradient(var(--bg-2),var(--bg-2)) padding-box,var(--grad) border-box}
+  .listen-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:clamp(1.75rem,4vw,3.25rem);border-radius:28px;background:var(--bg-2);border:1px solid var(--line)}
   .listen-text{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
-  .listen-card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.02em}
+  .listen-card h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}
   .listen-card p{color:var(--muted);max-width:30rem}
   .eq{display:flex;align-items:flex-end;gap:6px;height:120px}
   .eq i{display:block;width:9px;height:30%;background:linear-gradient(to top,var(--mint),var(--azure) 55%,var(--violet));background-size:100% 120px;background-position:bottom;border-radius:5px;transform-origin:bottom}
@@ -212,7 +190,6 @@
   @keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1.1)}}
 
   /* Booking */
-  #book{background:radial-gradient(50% 50% at 85% 40%,rgba(155,107,255,.16),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(16,218,164,.1),transparent 70%)}
   .book-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5rem);align-items:start}
   .book-copy{position:sticky;top:110px}
   .steps{margin:2.25rem 0 0;display:grid;gap:1.4rem;counter-reset:step}
@@ -280,7 +257,7 @@
   .chip[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#07070c}
 
   /* Footer */
-  .foot{padding-block:clamp(3.5rem,7vw,5.5rem) 2rem;border-top:1px solid var(--line);background:radial-gradient(60% 80% at 50% 120%,rgba(62,168,255,.14),transparent 70%)}
+  .foot{padding-block:clamp(3.5rem,7vw,5.5rem) 2rem;border-top:1px solid var(--line)}
   .foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
   .foot p{color:var(--muted);margin-top:.75rem}
   .social{display:flex;flex-wrap:wrap;gap:.6rem;align-content:flex-start}
@@ -293,12 +270,10 @@
     .hero-inner{grid-template-columns:minmax(0,1fr);align-items:start}
     .hero-visual{justify-self:stretch}
     .hero-photo{aspect-ratio:4/3;max-height:none}
-    .about-grid,.book-grid,.foot-top,.reviews-grid{grid-template-columns:minmax(0,1fr)}
+    .about-grid,.book-grid,.foot-top{grid-template-columns:minmax(0,1fr)}
     .about-photo{aspect-ratio:4/3}
     .book-copy{position:static}
-    .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .stat:nth-child(3){border-left:0;padding-left:0}
-    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .rating-card{grid-template-columns:minmax(0,1fr);justify-items:start}
   }
   @media (max-width:860px){
     .menu-btn{display:grid}
@@ -334,7 +309,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5z"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <!-- ============ HERO ============ -->
@@ -364,24 +339,12 @@
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <div class="chips">
-        <p class="where">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          Wigan, UK
-        </p>
-        <a class="rate-chip" href="#reviews" aria-label="Rated 5 stars on Google. See reviews.">
-          <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
-          Rated 5 stars on Google
-        </a>
-      </div>
-      <h1>Young DJ</h1>
-      <p class="lead">Oliver Newton is a 14-year-old DJ from Wigan, bringing high-energy sets and seamless mixes to birthday parties, school discos, and community events across the borough.</p>
-      <ul class="tags" aria-label="Event types">
-        <li>Birthday parties</li>
-        <li>School discos</li>
-        <li>Youth events</li>
-        <li>Community celebrations</li>
-      </ul>
+      <a class="rating" href="#reviews" aria-label="Rated 5 stars on Google. See reviews.">
+        <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+        Rated 5 stars on Google
+      </a>
+      <h1>Young DJ<br>in Wigan</h1>
+      <p class="lead">Oliver Newton is 14 and brings high-energy sets and seamless mixes to birthday parties, school discos, youth events and community celebrations across the borough.</p>
       <div class="cta-row">
         <a class="btn btn-grad" href="#book">Book Oliver</a>
         <a class="btn btn-ghost" href="#listen">Hear a mix</a>
@@ -391,7 +354,6 @@
     <div class="hero-visual">
       <figure class="hero-photo slot">
         <img src="images/hero.jpg" alt="Oliver Newton at the decks in headphones, looking out over the dance floor" onerror="this.remove()">
-        <figcaption>Oliver Newton, DJ</figcaption>
       </figure>
     </div>
   </div>
@@ -404,16 +366,6 @@
 
 <main>
 
-<!-- ============ STATS ============ -->
-<section class="stats" aria-label="At a glance">
-  <div class="wrap stats-grid">
-    <div class="stat"><b class="grad-text">14</b><span>Years old</span></div>
-    <div class="stat"><b class="grad-text">All</b><span>Ages welcome</span></div>
-    <div class="stat"><b class="grad-text">5+</b><span>Event types</span></div>
-    <div class="stat"><b class="grad-text">7</b><span>Areas covered, and more nearby</span></div>
-  </div>
-</section>
-
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="wrap about-grid">
@@ -423,13 +375,7 @@
     <div class="about-copy">
       <h2>Music-first, every event.</h2>
       <p>From first song to last dance, Oliver reads the room and keeps the floor moving, blending chart hits, throwbacks, and crowd requests into one continuous mix.</p>
-      <p>Available across Wigan and the surrounding areas.</p>
-      <p class="areas-title">Areas covered</p>
-      <ul class="areas">
-        <li>Wigan</li><li>Standish</li><li>Orrell</li><li>Winstanley</li>
-        <li>Whelley</li><li>Ince</li><li>Shevington</li>
-        <li class="more">and nearby</li>
-      </ul>
+      <p class="areas">All ages welcome. Available across Wigan, Standish, Orrell, Winstanley, Whelley, Ince, Shevington and nearby areas.</p>
     </div>
   </div>
 </section>
@@ -443,27 +389,27 @@
     </div>
     <div class="events" role="list">
       <button class="event" type="button" role="listitem" data-event="Birthday party">
-        <h3>Birthday Parties</h3>
+        <h3>Birthday parties</h3>
         <p>Keep the birthday crowd moving from first song to last dance.</p>
         <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
       </button>
       <button class="event" type="button" role="listitem" data-event="School disco">
-        <h3>School Discos</h3>
+        <h3>School discos</h3>
         <p>Chart hits and crowd favourites for the whole hall.</p>
         <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
       </button>
       <button class="event" type="button" role="listitem" data-event="Local youth event">
-        <h3>Local Youth Events</h3>
+        <h3>Local youth events</h3>
         <p>Sets that suit clubs, groups and youth nights.</p>
         <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
       </button>
       <button class="event" type="button" role="listitem" data-event="Community celebration">
-        <h3>Community Celebrations</h3>
+        <h3>Community celebrations</h3>
         <p>Music for fundraisers, fetes and neighbourhood get-togethers.</p>
         <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
       </button>
       <button class="event" type="button" role="listitem" data-event="Special occasion">
-        <h3>Special Occasions</h3>
+        <h3>Special occasions</h3>
         <p>Tell Oliver what you're planning and he'll shape the set around it.</p>
         <span class="go" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
       </button>
@@ -501,29 +447,28 @@
 <!-- ============ REVIEWS AND PRESS ============ -->
 <section class="section" id="reviews">
   <div class="wrap">
-    <div class="section-head">
-      <h2>What people say</h2>
-    </div>
-    <div class="reviews-grid">
-      <article class="rating-card">
-        <div class="rating-score" aria-hidden="true">5.0</div>
+    <h2 class="sr-only">What people say</h2>
+    <figure class="press">
+      <blockquote>
+        <p>&ldquo;At 14, they&rsquo;re already some of the best DJs in Wigan and beyond.&rdquo;</p>
+      </blockquote>
+      <figcaption>
+        <b>Matthew Pye</b>, youth worker and music studio engineer, who has supported Oliver and fellow young DJ Leo B, speaking to Wigan Today
+      </figcaption>
+    </figure>
+    <p class="press-note">Wigan Today's feature looks at how two 14-year-old DJs are helping bring music back to Wigan's young people.</p>
+    <a class="press-link" href="https://www.wigantoday.net/your-world/young-wigan-djs-revive-music-culture-8827076" target="_blank" rel="noopener">Read the article on Wigan Today</a>
+
+    <article class="rating-card">
+      <div>
         <div class="stars" role="img" aria-label="5 out of 5 stars">
           <svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg>
         </div>
         <h3>Rated 5 stars on Google</h3>
-        <p>Had Oliver at your event? Tell others how it went.</p>
-        <a class="btn btn-dark" href="https://g.page/Oliver%20Newton%20Wigan" target="_blank" rel="noopener">Leave a Google review</a>
-      </article>
-      <article class="press-card">
-        <span class="press-tag">As featured in Wigan Today</span>
-        <blockquote>
-          <p>&ldquo;At 14, they&rsquo;re already some of the best DJs in Wigan and beyond.&rdquo;</p>
-        </blockquote>
-        <p class="press-by"><b>Matthew Pye</b>, youth worker and music studio engineer, who has supported Oliver and fellow young DJ Leo B</p>
-        <p class="press-note">Wigan Today's feature looks at how two 14-year-old DJs are helping bring music back to Wigan's young people.</p>
-        <a class="press-link" href="https://www.wigantoday.net/your-world/young-wigan-djs-revive-music-culture-8827076" target="_blank" rel="noopener">Read the article on Wigan Today</a>
-      </article>
-    </div>
+      </div>
+      <p>Had Oliver at your event? Tell others how it went.</p>
+      <a class="btn btn-dark" href="https://g.page/Oliver%20Newton%20Wigan" target="_blank" rel="noopener">Leave a Google review</a>
+    </article>
   </div>
 </section>
 
@@ -532,17 +477,12 @@
   <img id="lbImg" alt="">
 </dialog>
 
-</main>
-
 <!-- ============ LISTEN ============ -->
 <section class="section" id="listen">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Listen to the mixes</h2>
-    </div>
     <article class="listen-card">
       <div class="listen-text">
-        <h3>Latest set</h3>
+        <h2>Listen to the mixes</h2>
         <p>A fresh mix showing off the blend of energy and flow Oliver brings to every booking.</p>
         <a class="btn btn-grad" href="https://olivernewton.uk/mixes">Listen now</a>
       </div>
@@ -671,6 +611,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- Date picker sheet -->
 <dialog class="sheet" id="dateSheet" aria-label="Choose a date">
   <div class="sheet-in">
@@ -772,6 +714,8 @@
     if (!c || !c.getContext) return;
     var ctx = c.getContext('2d');
     var W = 0, H = 0, bars = [], pos = 0.36, scrub = false, last = 0, run = false, grad = null;
+    /* On first view the track "loads" like on a CDJ: bars rise left to right, then the playhead starts */
+    var intro = (reduce || !('IntersectionObserver' in window)) ? 1 : 0, introStart = 0;
 
     function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
@@ -798,18 +742,25 @@
       var n = bars.length, bw = W / n, mid = H / 2 + 6, s = t / 1000;
       for (var i = 0; i < n; i++) {
         var played = i / n < pos;
+        var e = Math.min(1, Math.max(0, (intro - i / n * 0.6) / 0.4));
+        e = 1 - Math.pow(1 - e, 3);
+        if (!e) continue;
         var k = (played && !reduce) ? 1 + 0.1 * Math.sin(s * 7 - i * 0.4) : 1;
-        var h = Math.max(3, bars[i] * H * 0.7 * k);
+        var h = Math.max(3, bars[i] * H * 0.7 * k) * e;
         ctx.fillStyle = played ? grad : 'rgba(255,255,255,.13)';
         ctx.fillRect(i * bw + 1, mid - h / 2, Math.max(2, bw - 3), h);
       }
+      if (intro < 1) return;
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(pos * W - 1, 22, 2, H - 28);
     }
 
     function frame(t) {
       if (!run) return;
-      if (!scrub) { pos += (t - last) / 1000 * 0.018; if (pos >= 1) pos = 0; }
+      if (intro < 1) {
+        if (!introStart) introStart = t;
+        intro = Math.min(1, (t - introStart) / 1500);
+      } else if (!scrub) { pos += (t - last) / 1000 * 0.018; if (pos >= 1) pos = 0; }
       last = t; draw(t);
       requestAnimationFrame(frame);
     }
