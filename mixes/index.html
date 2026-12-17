@@ -228,6 +228,32 @@
   @keyframes rise{from{transform:translateY(108%)}to{transform:none}}
   @keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
+  /* Secret code (up up down down left right left right B A Enter): a record spinback, the code lights up,
+     then a gradient iris closes and the visitor lands on Oliver's Games. Plays once, about 2.3s. */
+  .kc{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;align-content:center;gap:1.25rem;padding:var(--edge);text-align:center;background:rgba(7,7,12,.94);overflow:hidden;animation:kc-fade .3s ease-out both}
+  .kc-disc{position:relative;width:min(46vmin,320px);aspect-ratio:1;border-radius:50%;
+    box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 90px -20px rgba(155,107,255,.75),0 0 60px -10px rgba(16,218,164,.45);
+    background:
+      conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.16) 22deg,rgba(255,255,255,0) 55deg,
+        rgba(255,255,255,0) 160deg,rgba(62,168,255,.22) 190deg,rgba(255,255,255,0) 225deg,
+        rgba(255,255,255,0) 290deg,rgba(16,218,164,.18) 312deg,rgba(255,255,255,0) 340deg),
+      repeating-radial-gradient(circle at center,#2a2a33 0 1.5px,#0e0e12 1.5px 3.5px);
+    animation:kc-spinback 1.35s cubic-bezier(.12,.7,.2,1) both,kc-drop .4s 1.35s var(--ease)}
+  .kc-disc::before{content:"";position:absolute;inset:32%;border-radius:50%;background:conic-gradient(from 0deg,#10daa4,#3ea8ff,#9b6bff,#10daa4)}
+  .kc-disc::after{content:"";position:absolute;inset:48.5%;border-radius:50%;background:#07070c}
+  .kc-keys{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;max-width:34rem}
+  .kc-keys span{min-width:2.5rem;height:2.5rem;padding:0 .55rem;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-3);font:700 1.05rem/1 system-ui,sans-serif;color:var(--ink);animation:kc-key .45s var(--ease) both;animation-delay:calc(.3s + var(--i) * 45ms)}
+  .kc-keys span:last-child{border-color:transparent;background:var(--grad);color:#07070c}
+  .kc h2{font-size:clamp(1.9rem,6vw,3.5rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fade-up .7s .8s var(--ease) both}
+  .kc p{color:var(--muted);font-weight:600;animation:fade-up .7s .95s var(--ease) both}
+  .kc-wipe{position:absolute;left:50%;top:50%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;border-radius:50%;background:var(--grad);transform:scale(0);animation:kc-wipe .6s 1.55s cubic-bezier(.7,0,.3,1) forwards}
+  .kc-wipe-2{background:#141417;animation-delay:1.72s}
+  @keyframes kc-fade{from{opacity:0}}
+  @keyframes kc-spinback{from{opacity:0;transform:scale(.25) rotate(1080deg)}25%{opacity:1}to{opacity:1;transform:none}}
+  @keyframes kc-drop{50%{transform:scale(1.07)}}
+  @keyframes kc-key{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
+  @keyframes kc-wipe{to{transform:scale(1)}}
+
   @media (max-width:860px){
     .hero-inner,.foot-top,.cta-card{grid-template-columns:minmax(0,1fr)}
     .cta-photo{min-height:0;aspect-ratio:4/3}
@@ -261,6 +287,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
+    .kc-wipe{display:none}
   }
 </style>
 <script src="/seasonal.js" defer></script>
@@ -774,6 +801,52 @@
       rz = requestAnimationFrame(function () { players.forEach(sync); });
     });
   }
+})();
+</script>
+
+<script>
+/* Secret code, on this page only: up up down down left right left right B A Enter opens Oliver's Games */
+(function () {
+  var CODE = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a', 'enter'];
+  var CAPS = ['\u2191', '\u2191', '\u2193', '\u2193', '\u2190', '\u2192', '\u2190', '\u2192', 'B', 'A', '\u21b5'];
+  var GAMES = 'https://games.olivernewton.link/';
+  var typed = [], fired = false;
+
+  document.addEventListener('keydown', function (e) {
+    if (fired || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
+    typed.push(String(e.key).toLowerCase());
+    if (typed.length > CODE.length) typed.shift();
+    if (typed.join() !== CODE.join()) return;
+    e.preventDefault(); /* so the final Enter doesn't also open a focused link */
+    fired = true;
+    unlock();
+  });
+
+  function unlock() {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o = document.createElement('div');
+    o.className = 'kc';
+    o.setAttribute('role', 'status');
+    var keys = CAPS.map(function (k, i) { return '<span style="--i:' + i + '">' + k + '</span>'; }).join('');
+    o.innerHTML =
+      '<div class="kc-disc" aria-hidden="true"></div>' +
+      '<div class="kc-keys" aria-hidden="true">' + keys + '</div>' +
+      '<h2>Cheat code unlocked</h2>' +
+      '<p>Loading Oliver\u2019s Games\u2026</p>' +
+      '<i class="kc-wipe" aria-hidden="true"></i><i class="kc-wipe kc-wipe-2" aria-hidden="true"></i>';
+    document.body.appendChild(o);
+    setTimeout(function () { window.location.href = GAMES; }, calm ? 1200 : 2350);
+  }
+
+  /* Coming back with the Back button restores this page from memory: clear the overlay so it can be used again */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var o = document.querySelector('.kc');
+    if (o) o.remove();
+    typed = []; fired = false;
+  });
 })();
 </script>
 </body>
