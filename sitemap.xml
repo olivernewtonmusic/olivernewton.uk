@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://olivernewton.uk/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://olivernewton.uk/images/hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://olivernewton.uk/images/gig-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://olivernewton.uk/images/studio-decks.jpg</image:loc></image:image>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://olivernewton.uk/mixes/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://olivernewton.uk/images/studio-side.jpg</image:loc></image:image>
   </url>
 </urlset>
