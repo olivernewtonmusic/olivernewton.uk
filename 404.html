@@ -58,6 +58,11 @@
   .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.6)}
 
   /* Header */
+  /* The logo sits in a mint glow from the top corner, as on the share image (images/og.jpg) */
+  .top{position:relative}
+  .top::before{content:"";position:absolute;z-index:-1;inset:0 0 auto 0;height:200px;pointer-events:none;
+    --logo-x:max(var(--gutter) + 24px,50% - 576px);
+    background:radial-gradient(340px 200px at var(--logo-x) 0,rgba(16,218,164,.24),rgba(16,218,164,.1) 50%,transparent)}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
   .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
   .brand img{height:46px;width:auto}
