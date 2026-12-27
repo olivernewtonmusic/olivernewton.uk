@@ -404,6 +404,8 @@
   first, and what stays if SoundCloud can't be reached. To add a mix, copy one { ... } block, put a comma
   between blocks, and paste it at the top.
 -->
+<!-- Each mix: title, sub, artwork and date are refreshed from SoundCloud once it loads (date = upload date).
+     "recorded": "3 Dec 2025" shows that date instead and is never replaced. -->
 <script type="application/json" id="mixes-data">
 [
   {
@@ -416,7 +418,7 @@
   {
     "title": "Mix 3",
     "sub": "10 minutes of Christmas House",
-    "date": "27 Dec 2026",
+    "recorded": "25 Dec 2026",
     "artwork": "https://i1.sndcdn.com/artworks-66wWblk7Gg5Lc5re-qNMDIQ-t500x500.png",
     "url": "https://soundcloud.com/olivernewtonmusic/mix3"
   },
@@ -430,7 +432,7 @@
   {
     "title": "Mix 1",
     "sub": "30 minutes of House",
-    "date": "7 Sep 2026",
+    "recorded": "3 Dec 2025",
     "artwork": "https://i1.sndcdn.com/artworks-Px03v9KQFfMoXbDu-Dqu5XQ-t500x500.png",
     "url": "https://soundcloud.com/olivernewtonmusic/mix1"
   }
@@ -459,6 +461,7 @@
   mixes = mixes.filter(function (m) { return m && m.url; });
   mixes.forEach(function (m) {
     if (!/^https?:\/\//i.test(m.url)) m.url = 'https://' + m.url.replace(/^\/+/, '');
+    if (m.recorded) m.date = m.recorded;
   });
 
   var ICONS =
@@ -607,7 +610,7 @@
       if (p.ui.img) p.ui.img.src = m.artwork;
     }
     var dt = new Date(s.display_date || s.created_at);
-    if (!isNaN(dt)) m.date = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (!isNaN(dt) && !m.recorded) m.date = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     setText(p);
   }
 
