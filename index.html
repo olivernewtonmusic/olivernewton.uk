@@ -128,12 +128,19 @@
   .btn svg{width:18px;height:18px;flex:none}
 
   /* Image slots: placeholder shows until the real photo loads on top */
-  .slot{position:relative;overflow:hidden;background:var(--bg-2)}
+  .slot{position:relative;z-index:40;overflow:hidden;background:var(--bg-2)} /* z-index: photos, and the booking form, sit in front of the seasonal effects (39) */
   .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
   /* Navigation */
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
   .nav.solid,.nav.open{background:rgba(7,7,12,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+  /* The logo sits in a mint glow from the top corner, as on the share image (images/og.jpg).
+     Once the bar turns solid the glow stays inside it. */
+  .nav::before{content:"";position:absolute;z-index:-1;inset:0 0 -125px 0;pointer-events:none;
+    --logo-x:max(var(--gutter) + 24px,50% - 576px);
+    background:radial-gradient(340px 200px at var(--logo-x) 0,rgba(16,218,164,.24),rgba(16,218,164,.1) 50%,transparent);
+    transition:bottom .25s}
+  .nav.solid::before,.nav.open::before{bottom:0}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
   .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
   .brand img{height:46px;width:auto}
@@ -154,7 +161,7 @@
     radial-gradient(45% 55% at 92% 18%,rgba(155,107,255,.32),transparent 70%),
     radial-gradient(50% 45% at 55% 100%,rgba(62,168,255,.16),transparent 70%),
     var(--bg)}
-  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-bottom:clamp(2.5rem,5vw,4rem)}
+  .hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-bottom:clamp(2.5rem,5vw,4rem)}
   .rating{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--mint)}
   .rating:hover{text-decoration-line:underline}
   .stars{display:inline-flex;gap:2px;color:var(--mint)}
@@ -163,7 +170,7 @@
   .hero .lead{font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:31rem;color:#d6d6e4}
   .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:2.25rem}
   .hero-visual{position:relative;width:100%;justify-self:end}
-  .hero-photo{z-index:1;aspect-ratio:4/5;max-height:580px;width:100%;border-radius:28px;box-shadow:0 40px 90px -30px rgba(155,107,255,.55),0 0 0 1px rgba(255,255,255,.08)}
+  .hero-photo{aspect-ratio:4/5;max-height:580px;width:100%;border-radius:28px;box-shadow:0 40px 90px -30px rgba(155,107,255,.55),0 0 0 1px rgba(255,255,255,.08)}
   .hero-photo img{object-position:50% 40%}
   .deck{position:relative;z-index:1;height:120px;border-top:1px solid var(--line)}
   .deck canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
@@ -238,7 +245,7 @@
   .steps b{display:block;font-size:1.05rem}
   .steps span{color:var(--muted)}
 
-  .form{padding:clamp(1.5rem,3vw,2.5rem);background:var(--bg-2);border:1px solid var(--line);border-radius:28px;display:grid;gap:1.15rem}
+  .form{position:relative;z-index:40;padding:clamp(1.5rem,3vw,2.5rem);background:var(--bg-2);border:1px solid var(--line);border-radius:28px;display:grid;gap:1.15rem}
   .form h3{font-family:var(--display);font-weight:600;font-size:1.75rem;line-height:1.1;letter-spacing:-.02em}
   .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.15rem}
   .field{display:grid;gap:.45rem;align-content:start}

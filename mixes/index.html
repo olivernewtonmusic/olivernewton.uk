@@ -83,6 +83,13 @@
   /* Navigation */
   .nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
   .nav.solid{background:rgba(7,7,12,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+  /* The logo sits in a mint glow from the top corner, as on the share image (images/og.jpg).
+     Once the bar turns solid the glow stays inside it. */
+  .nav::before{content:"";position:absolute;z-index:-1;inset:0 0 -125px 0;pointer-events:none;
+    --logo-x:max(var(--gutter) + 24px,50% - 576px);
+    background:radial-gradient(340px 200px at var(--logo-x) 0,rgba(16,218,164,.24),rgba(16,218,164,.1) 50%,transparent);
+    transition:bottom .25s}
+  .nav.solid::before{bottom:0}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
   .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
   .brand img{height:46px;width:auto}
@@ -117,7 +124,8 @@
   .sc-link{display:inline-block;padding-block:.25rem;font-size:.92rem;font-weight:700;color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--mint);text-decoration-thickness:2px}
   .sc-link:hover{color:var(--mint)}
   /* Until artwork loads (or if it's missing) the logo stands in */
-  .mix-art{position:relative;overflow:hidden;aspect-ratio:1;border-radius:18px;background:#141417 url("/images/logo.png") center / 64% no-repeat}
+  /* z-index 40: artwork and photos sit in front of the seasonal effects (39) */
+  .mix-art{position:relative;z-index:40;overflow:hidden;aspect-ratio:1;border-radius:18px;background:#141417 url("/images/logo.png") center / 64% no-repeat}
   .mix-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .meta{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.95rem;font-weight:600;color:var(--muted)}
   .meta .latest{color:var(--mint)}
@@ -165,7 +173,7 @@
   /* Booking call to action */
   .cta-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);overflow:hidden;border-radius:32px;background:var(--grad);color:#07070c}
   .cta-card:not(:has(.cta-photo)){grid-template-columns:minmax(0,1fr)}
-  .cta-photo{position:relative;margin:0;min-height:340px;background:#141417}
+  .cta-photo{position:relative;z-index:40;margin:0;min-height:340px;background:#141417}
   .cta-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
   .cta-body{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem;padding:clamp(1.75rem,4vw,3.25rem)}
   .cta-card h2{max-width:14ch}
@@ -202,7 +210,7 @@
   .links a:not(.btn):hover::after{transform:scaleX(1)}
 
   /* Latest set: while it plays, a record slides out of the artwork sleeve and spins (33 rpm) */
-  .feature .art-wrap{isolation:isolate}
+  .feature .art-wrap{z-index:40} /* also keeps the record behind its sleeve */
   .vinyl{position:absolute;inset:4%;z-index:-1;border-radius:50%;transition:transform .9s var(--ease)}
   .vinyl i{position:absolute;inset:0;border-radius:50%;
     box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 30px rgba(0,0,0,.55);
@@ -223,7 +231,7 @@
     .hero h1 .line > span{display:block;animation:rise .95s var(--ease) both}
     .hero .lead{animation:fade-up .8s .18s var(--ease) both}
     .hero .cta-row{animation:fade-up .8s .28s var(--ease) both}
-    #featureHost{animation:fade-up .9s .35s var(--ease) both}
+    #featureHost{animation:fade-up .9s .35s var(--ease) backwards} /* not "both": that would trap the artwork under the seasonal effects */
   }
   @keyframes rise{from{transform:translateY(108%)}to{transform:none}}
   @keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -398,6 +406,20 @@
 -->
 <script type="application/json" id="mixes-data">
 [
+  {
+    "title": "Mix 4",
+    "sub": "45 minutes of House",
+    "date": "27 Dec 2026",
+    "artwork": "https://i1.sndcdn.com/artworks-GGvy3Zry53CZyXG3-IfDzsQ-t500x500.png",
+    "url": "https://soundcloud.com/olivernewtonmusic/mix4"
+  },
+  {
+    "title": "Mix 3",
+    "sub": "10 minutes of Christmas House",
+    "date": "27 Dec 2026",
+    "artwork": "https://i1.sndcdn.com/artworks-66wWblk7Gg5Lc5re-qNMDIQ-t500x500.png",
+    "url": "https://soundcloud.com/olivernewtonmusic/mix3"
+  },
   {
     "title": "Mix 2",
     "sub": "40 minutes of House",
