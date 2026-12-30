@@ -166,6 +166,7 @@
     $('small').hidden = !o.small;
     $('tick').hidden = !o.tick;
     $('test').hidden = !(o.p && o.p.test);
+    $('test').textContent = o.p && o.p.status !== 'Unpaid' ? 'Test payment: no real money was taken.' : 'Test mode: no real money will be taken.';
     $('bill').hidden = !o.p;
     if (!o.p) return;
     $('amount').textContent = gbp(o.p.amount);
@@ -180,7 +181,9 @@
   function draw(p, msg) {
     var hi = p.first ? ', ' + p.first : '';
     if (p.status === 'Paid') show({ p: p, tick: true, title: 'Paid. Thank you' + hi + '!', text: back ? 'Your payment has gone through, and Oliver can see it.' : 'This one’s all sorted, so there’s nothing more to pay.' });
+    else if (p.status === 'Part paid') show({ p: p, title: 'You’ve paid ' + gbp(p.paidAmount) + ' of ' + gbp(p.amount), text: 'Thank you' + hi + '. Oliver will be in touch about the other ' + gbp(Math.round((p.amount - p.paidAmount) * 100) / 100) + '.', help: true });
     else if (p.status === 'Processing') show({ p: p, title: 'Your payment is on its way', text: 'Your bank is still processing it, which can take a few days. You don’t need to pay again.' });
+    else if (p.status === 'Disputed') show({ p: p, title: 'Your bank is looking into this payment', text: 'There’s nothing to pay here right now. Message Oliver if you have any questions.', help: true });
     else if (p.status === 'Refunded') show({ p: p, title: 'This payment was refunded', help: true });
     else if (p.status !== 'Unpaid') show({ title: 'This link has been cancelled', text: 'There’s nothing to pay here. If you weren’t expecting that, message Oliver.', help: true });
     else show({ p: p, title: 'Hi' + (p.first ? ' ' + p.first : '') + ', here’s your payment', button: 'Pay ' + gbp(p.amount), press: pay, small: true, msg: msg, help: !!msg });
@@ -192,7 +195,8 @@
     try {
       var out = await api('startPayment');
       if (out.payment) { draw(out.payment); return; }
-      if (!/^https:\/\//.test(out.url || '')) throw new Error('Something went wrong. Try again.');
+      // Only ever go to Stripe's own checkout page. (If you ever give Stripe Checkout a custom domain, add it here.)
+      if (!/^https:\/\/checkout\.stripe\.com\//.test(out.url || '')) throw new Error('Something went wrong. Try again.');
       location.assign(out.url);
     } catch (err) {
       set('msg', err.message);
