@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pay Oliver Newton</title>
+<meta name="description" content="Pay for your booking with Oliver Newton, DJ in Wigan.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer"><!-- the address holds the customer's private link -->
+<meta name="theme-color" content="#07070c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Newton">
+<meta property="og:title" content="Pay Oliver Newton">
+<meta property="og:description" content="Your secure payment page.">
+<meta property="og:image" content="https://olivernewton.uk/images/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* IDEA  one thing to do: the amount, what it's for, and the button. Same tokens as the home and mixes pages.
+     The payment links come from admin.olivernewton.uk, and Stripe's own page takes the card details. */
+  :root{
+    color-scheme:dark;
+    --bg:#07070c;
+    --bg-2:#141417;
+    --ink:#f5f5fa;
+    --muted:#a6a6bc;
+    --line:rgba(255,255,255,.09);
+    --line-ctl:rgba(255,255,255,.38); /* outlines that identify a control: 3:1 or better */
+    --mint:#10daa4;
+    --amber:#ffc35c;
+    --rose:#ff8197;
+    --grad:linear-gradient(110deg,#10daa4 0%,#3ea8ff 52%,#9b6bff 100%);
+    --gutter:clamp(1rem,4vw,2.5rem);
+    --display:'Unbounded','Arial Black',system-ui,sans-serif;
+    --body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{
+    margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+    background:
+      radial-gradient(55% 60% at 8% 0%,rgba(16,218,164,.2),transparent 70%),
+      radial-gradient(45% 55% at 92% 12%,rgba(155,107,255,.3),transparent 70%),
+      var(--bg);
+    color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:rgba(16,218,164,.18);
+  }
+  a,button{touch-action:manipulation}
+  h1,p,dl,dd{margin:0}
+  a{color:inherit}
+  img{display:block}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto}
+
+  /* Buttons (same as the main site) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;border:1px solid transparent;font-family:var(--body);font-size:1rem;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-position .5s,background-color .2s,border-color .2s,transform .2s}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn-grad{background:var(--grad);background-size:160% 100%;background-position:0 0;color:#07070c}
+  .btn-grad:hover{background-position:100% 0}
+  .btn-ghost{border-color:var(--line-ctl);color:var(--ink)}
+  .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.6)}
+
+  .top .wrap{display:flex;align-items:center;padding-block:.85rem}
+  .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}
+  .brand img{height:46px;width:auto}
+  .brand span{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
+
+  main{flex:1;display:grid;place-items:center;padding-block:clamp(2rem,7vw,4rem)}
+  .card{width:min(28rem,100%);margin-inline:auto;padding:clamp(1.4rem,5vw,2.25rem);border:1px solid var(--line);border-radius:24px;background:var(--bg-2)}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,5vw,1.6rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+  .amount{margin-top:1.25rem;font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,13vw,3.75rem);line-height:1.05;letter-spacing:-.035em}
+  .for{margin-top:.6rem;color:#d6d6e4;overflow-wrap:anywhere}
+  .due{margin-top:.35rem;color:var(--muted);font-size:.98rem}
+  .due.late{color:var(--amber);font-weight:700}
+  .text{margin-top:.9rem;color:#d6d6e4}
+  .card .btn{width:100%;margin-top:1.75rem}
+  .msg{margin-top:1rem;color:var(--rose);font-weight:700}
+  .small{margin-top:1rem;color:var(--muted);font-size:.92rem;text-align:center}
+  .test{margin-bottom:1.25rem;padding:.6rem .85rem;border-radius:12px;background:rgba(255,195,92,.12);color:var(--amber);font-size:.92rem;font-weight:700}
+  .tick{display:grid;place-items:center;width:56px;height:56px;margin-bottom:1.25rem;border-radius:50%;background:var(--grad);color:#07070c}
+
+  footer{padding-block:1.25rem;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+  @media (max-width:640px){.brand span{font-size:.85rem}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Oliver Newton, home">
+      <img src="/images/logo.png" alt="" width="425" height="409" onerror="this.remove()">
+      <span translate="no">OLIVER NEWTON</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="card" aria-live="polite">
+      <p class="test" id="test" hidden>Test mode: no real money will be taken.</p>
+      <div class="tick" id="tick" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 id="title">Finding your payment…</h1>
+      <div id="bill" hidden>
+        <p class="amount" id="amount"></p>
+        <p class="for" id="for"></p>
+        <p class="due" id="due" hidden></p>
+      </div>
+      <p class="text" id="text" hidden></p>
+      <p class="msg" id="msg" role="alert" hidden></p>
+      <button class="btn btn-grad" id="pay" type="button" hidden></button>
+      <a class="btn btn-ghost" id="help" href="https://wa.me/447368803842" target="_blank" rel="noopener" hidden>Message Oliver</a>
+      <p class="small" id="small" hidden>You’ll pay on Stripe’s secure page. Oliver never sees your card details.</p>
+      <noscript><p class="text">This page needs JavaScript. Turn it on, or message Oliver.</p></noscript>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Oliver Newton, Wigan, UK</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // The Apps Script "Web app" URL. It's the same one as in config.js in the admin and portal repos.
+  var API = 'https://script.google.com/macros/s/AKfycbzkaJAXCfCL07hz2redX1nPP8gXtJoR6iOs_h7aIVPSJfxr1tHqFj3ruEty_u0neVEjbg/exec';
+
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('p') || '').trim();
+  var back = q.get('done') === '1'; // Stripe sends them here after paying
+  function $(i) { return document.getElementById(i); }
+
+  async function api(action) {
+    var res, out;
+    try {
+      res = await fetch(API, { method: 'POST', redirect: 'follow', body: JSON.stringify({ action: action, id: id }) });
+      out = await res.json();
+    } catch (e) { throw new Error('Can’t load this right now. Check your connection and try again.'); }
+    if (!out.ok) {
+      var err = new Error(out.error || 'Something went wrong.');
+      err.code = out.code;
+      throw err;
+    }
+    return out;
+  }
+
+  function gbp(n) { return '£' + Number(n).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function day(d) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || '');
+    return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) : '';
+  }
+  function set(i, text) { $(i).textContent = text || ''; $(i).hidden = !text; }
+
+  // One place decides what's on the card, so nothing is left over from the last state.
+  function show(o) {
+    set('title', o.title); set('text', o.text); set('msg', o.msg); set('pay', o.button);
+    $('pay').disabled = false;
+    $('pay').onclick = o.press || null;
+    $('help').hidden = !o.help;
+    $('small').hidden = !o.small;
+    $('tick').hidden = !o.tick;
+    $('test').hidden = !(o.p && o.p.test);
+    $('bill').hidden = !o.p;
+    if (!o.p) return;
+    $('amount').textContent = gbp(o.p.amount);
+    $('for').textContent = o.p.description;
+    var due = o.small && day(o.p.due);
+    set('due', due && 'Please pay by ' + due);
+    var now = new Date();
+    var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    $('due').classList.toggle('late', !!due && o.p.due < today);
+  }
+
+  function draw(p, msg) {
+    var hi = p.first ? ', ' + p.first : '';
+    if (p.status === 'Paid') show({ p: p, tick: true, title: 'Paid. Thank you' + hi + '!', text: back ? 'Your payment has gone through, and Oliver can see it.' : 'This one’s all sorted, so there’s nothing more to pay.' });
+    else if (p.status === 'Processing') show({ p: p, title: 'Your payment is on its way', text: 'Your bank is still processing it, which can take a few days. You don’t need to pay again.' });
+    else if (p.status === 'Refunded') show({ p: p, title: 'This payment was refunded', help: true });
+    else if (p.status !== 'Unpaid') show({ title: 'This link has been cancelled', text: 'There’s nothing to pay here. If you weren’t expecting that, message Oliver.', help: true });
+    else show({ p: p, title: 'Hi' + (p.first ? ' ' + p.first : '') + ', here’s your payment', button: 'Pay ' + gbp(p.amount), press: pay, small: true, msg: msg, help: !!msg });
+  }
+
+  async function pay() {
+    var label = $('pay').textContent;
+    $('pay').disabled = true; $('pay').textContent = 'Opening the secure page…'; $('msg').hidden = true;
+    try {
+      var out = await api('startPayment');
+      if (out.payment) { draw(out.payment); return; }
+      if (!/^https:\/\//.test(out.url || '')) throw new Error('Something went wrong. Try again.');
+      location.assign(out.url);
+    } catch (err) {
+      set('msg', err.message);
+      $('help').hidden = false;
+      $('pay').disabled = false; $('pay').textContent = label;
+    }
+  }
+
+  async function load() {
+    if (!id) {
+      show({ title: 'You need a payment link', text: 'Oliver sends each customer their own link to pay. Open the one in your message, or ask him for a new one.', help: true });
+      return;
+    }
+    show({ title: back ? 'Checking your payment…' : 'Finding your payment…' });
+    try {
+      var p;
+      for (var i = 0; i < 4; i++) {
+        p = (await api('paymentInfo')).payment;
+        if (!back || p.status !== 'Unpaid') break;
+        await new Promise(function (r) { setTimeout(r, 2000); });
+      }
+      if (back && p.status === 'Unpaid') {
+        show({ p: p, title: 'We can’t see your payment yet', text: 'If Stripe said it went through, don’t pay again. Check again in a minute.', button: 'Check again', press: load, help: true });
+      } else draw(p);
+    } catch (err) {
+      if (err.code === 'nolink') show({ title: 'This link isn’t right', text: err.message, help: true });
+      else show({ title: 'Something went wrong', text: err.message, button: 'Try again', press: load, help: true });
+    }
+  }
+
+  // Pressing Back from Stripe can bring this page back frozen on "Opening the secure page…"
+  window.addEventListener('pageshow', function (e) { if (e.persisted) load(); });
+  load();
+})();
+</script>
+</body>
+</html>
